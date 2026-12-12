@@ -1844,15 +1844,16 @@ Si $q=m^2+1$, faisons varier continûment les phases de $W_q/d$ vers celles de l
 a des entrées de module $1/d$, exactement $m^2$ valeurs singulières égales à $1$ et $m^2$ valeurs singulières nulles. Elle convient.
 \end{proof}
 
-\begin{question}
-Lorsque $m^2+1<q<2m^2$, la condition $q\le2m^2$ est-elle suffisante pour la réalisation locale des recouvrements ? Le problème se ramène à des matrices de modules constants possédant suffisamment de valeurs singulières exactement égales à un. Même une solution affirmative ne résoudrait pas le problème du pentagone des catégories presque groupales : elle éliminerait seulement un obstacle local. Une recherche doit ensuite prendre en compte les matrices complètes des multiplicités, et non les seuls projecteurs isotypiques.
-\end{question}
+La condition de trace suffit-elle dans tout l'intervalle intermédiaire ?
+Le théorème~\ref{thm:fusion-bande} ramènera la question à une seule
+taille par valeur de $m$. Même une réponse complète laisserait à
+construire les matrices de multiplicité et à vérifier le pentagone.
 
 \subsection{Questions sur les recouvrements presque groupaux}
 Les essais de cette partie font apparaître plusieurs problèmes mieux circonscrits.
 \begin{enumerate}
 \item Dans une catégorie semi-simple à plusieurs couleurs, déterminer quelles dépendances entre les composantes d'un bifoncteur polynomial peuvent former un cycle. Le calcul des poids du théorème \ref{th:poly} interdit les degrés supérieurs sur une boucle d'une seule couleur ; la construction triangulaire montre qu'ils sont possibles hors des boucles. Chercher un critère général en termes de degrés et de chemins.
-\item Pour les opérateurs de pentagone qui ne proviennent pas du groupe étudié ici, résoudre l'équation \eqref{eq:half} et classifier les centres. Un exemple non trivial de multiplicité supérieure à un constituerait une séparation intéressante avec le théorème \ref{th:center}.
+\item Jusqu'où le centre peut-il distinguer deux associateurs ? Le théorème~\ref{thm:drinfeld-general} donnera une réponse uniforme en multiplicité finie supérieure à un. Il restera à savoir quelle information les monoïdes internes conservent.
 \item Examiner les familles de coins unilatéraux du théorème \ref{th:actions} pour les algèbres de chemins de carquois acycliques ; déterminer quand l'on peut construire une globalisation. Les algèbres triangulaires donnent un premier cas où la centralité échoue.
 \item Comparer la condition \ref{prop:chain} et la faisabilité linéaire sur les anneaux de fusion, puis introduire les relations d'orthogonalité des multiplicités supérieures et la cohérence entre différents triplets. Le calcul \ref{prop:near} fournit des familles où l'obstruction locale par les seuls projecteurs ne suffit pas.
 \item Étudier la décomposition des produits dans les catégories stables et enrichies. L'idempotent de reconstruction existe déjà au niveau ordinaire ; les cohérences des scindements et la classification des termes d'interaction demandent un argument propre au niveau supérieur.
@@ -1971,7 +1972,79 @@ Si $(q,m)$ admet une réalisation locale, il en est de même de $(q\ell^2,m\ell)
 Pour les nouveaux paramètres, la dimension positive est $d'=\ell d$. Si $D$ est une solution, alors $D'=D\otimes (W_{\ell^2}/\ell)$ a module constant $1/d'$ et norme au plus un. Le second facteur est unitaire, donc chaque valeur singulière de $D$ est répétée $\ell^2$ fois. Le rang de $I-D^*D$ est multiplié par $\ell^2$ : $\operatorname{rank}(I-D'^*D')\le(m\ell)^2$.
 \end{proof}
 
-Par exemple, $(q,m)=(12,3)$ et toutes ses inflations sont désormais accessibles. Il s'agit de réalisations isotypiques, non d'associateurs de catégories de fusion ; les autres paramètres intermédiaires restent à étudier.
+Ces deux opérations traitent par exemple $(q,m)=(12,3)$ et toutes
+ses inflations. La première demande une factorisation de la taille.
+On peut s'en affranchir en faisant porter le défaut sur les
+coordonnées que l'on retranche.
+
+\subsection{La compression et l'avant-dernière taille}
+\label{sec:fusion-bande-carres}
+Reprenons le probl\`eme local de la proposition~\ref{prop:near} : \'etant donn\'es $m \ge 1$, $q \ge 1$ et l'unique racine positive $d$ de $d^2 = q + md$, on cherche une matrice $M$ de taille $q$, dont toutes les entr\'ees sont de module~$1$, de norme op\'eratorielle au plus $d$, poss\'edant au moins $q - m^2$ valeurs singuli\`eres \'egales \`a $d$.
+
+\begin{lemma}[Compression de Fourier]
+\label{lem:fusion-compression}
+Si une matrice $M$ de norme $L > 0$ atteint cette norme sur un espace singulier droit de dimension $h$, alors toute sous-matrice obtenue en supprimant $a$ lignes et $b$ colonnes a norme au plus $L$ et poss\`ede au moins $\max(0,\, h - a - b)$ valeurs singuli\`eres \'egales \`a $L$.
+\end{lemma}
+
+\begin{proof}
+Imposer l'annulation des $b$ coordonn\'ees supprim\'ees d'un vecteur de l'espace singulier droit et celle des $a$ coordonn\'ees supprim\'ees de son image laisse un sous-espace de dimension au moins $h - a - b$ sur lequel la norme de l'image demeure exactement $L$ fois celle du vecteur. Comme $L^2 I - M_{\mathrm{comp}}^* M_{\mathrm{comp}} \ge 0$, ce sous-espace est contenu dans son noyau.
+\end{proof}
+
+\begin{theorem}[Bande des recouvrements isotypiques]
+\label{thm:fusion-bande}
+Pour tout $m \ge 1$ et tout entier $q$ tel que $1 \le q \le 2m^2$ et $q \neq 2m^2 - 1$, le probl\`eme local des recouvrements isotypiques admet une solution.
+\end{theorem}
+
+\begin{proof}
+Le cas $q \le m^2$ est r\'esolu par la matrice de Fourier $F_q$, de norme $\sqrt{q} \le d$. Supposons $q > m^2$. Pour $c \in [0,1]$, posons
+\[
+ A(c) = \begin{pmatrix} 1 & c + i\sqrt{1-c^2} \\ c + i\sqrt{1-c^2} & 1 \end{pmatrix},
+\]
+matrice \`a entr\'ees de module~$1$ et de norme $\sqrt{2+2c}$. Notons $F_T$ le Fourier non normalis\'e de taille $T$ (toutes ses valeurs singuli\`eres valent $\sqrt{T}$) et $C$ sa compression de taille $s \times s$, de norme au plus $\sqrt{T}$ et poss\'edant au moins $2s - T$ valeurs singuli\`eres \'egales \`a $\sqrt{T}$ par le lemme~\ref{lem:fusion-compression}.
+
+\emph{Cas pair $q = 2s$.} Prenons $T = m^2$, de sorte que $s \le T$. Comme $m^2 < q \le 2m^2$, on a $m < d \le 2m$ et $2T < d^2 \le 4T$. Le param\`etre $c = (d^2/T - 2)/2$ appartient \`a $[0,1]$. La matrice $M = A(c) \otimes C$ est de taille $q$, \`a entr\'ees de module~$1$, de norme au plus $d$, et poss\`ede au moins $2s - T = q - m^2$ valeurs singuli\`eres \'egales \`a $d$.
+
+\emph{Cas impair $q = 2s - 1 \le 2m^2 - 3$.} Prenons $T = m^2 - 1$, d'o\`u $s \le T$ et $d^2 > 2T$. En \'evaluant $f(x) = x^2 - mx - q$ en $2\sqrt{T}$, on trouve $f(2\sqrt{T}) \ge 2m^2 - 1 - 2m\sqrt{m^2-1} > 0$, car $(2m^2-1)^2 - 4m^2(m^2-1) = 1$. Donc $d^2 < 4T$, et le m\^eme choix $c = (d^2/T - 2)/2 \in [0,1]$ fournit $A(c)\otimes C$ de taille $q+1$, de norme au plus $d$, avec au moins $2s - T = q + 2 - m^2$ valeurs singuli\`eres \'egales \`a $d$. La suppression d'une ligne et d'une colonne pr\'eserve, par le lemme~\ref{lem:fusion-compression}, au moins $q - m^2$ valeurs singuli\`eres \'egales \`a $d$.
+\end{proof}
+
+Pour $q=2m^2-1$, la compression impaire demanderait $s=m^2>T$.
+La difficulté se concentre donc sur une seule ligne et une seule colonne.
+On va les adjoindre toutes deux à une matrice plus petite.
+
+\begin{theorem}[Bordure par matrice de Hadamard r\'eelle]
+\label{thm:fusion-hadamard}
+Si $m \ge 2$ et s'il existe une matrice de Hadamard r\'eelle d'ordre $m^2$, alors le dernier param\`etre $q = 2m^2 - 1$ admet \'egalement une solution ; pour un tel $m$, la condition $q \le 2m^2$ caract\'erise exactement la faisabilit\'e locale.
+\end{theorem}
+
+\begin{proof}
+Normalisons la matrice de Hadamard d'ordre $m^2$ (premi\`ere ligne et premi\`ere colonne \'egales \`a~$1$) et notons $C$ son c\oe ur de taille $s = m^2 - 1$, qui v\'erifie $C\mathbf{1}_s = C^T\mathbf{1}_s = -\mathbf{1}_s$ et $CC^T = C^TC = m^2 I_s - J_s$. En posant $a = d/(2m) \in (0,1)$, $b = \sqrt{1-a^2}$ et $M_s = aC + ibJ_s$, toutes les entr\'ees ont module~$1$. Sur $\mathbf{1}_s^\perp$, toutes les valeurs singuli\`eres valent $d/2$ ; sur $\mathbb C\mathbf{1}_s$, la valeur propre a pour module $L = \sqrt{s^2 - (s-1)d^2/4}$. Apr\`es multiplication globale par une phase rendant cette valeur propre \'egale \`a $L > 0$, bordons $J_2 \otimes M_s$ par la colonne $v_\theta = (e^{i\theta}\mathbf{1}_s, e^{-i\theta}\mathbf{1}_s)^T$, sa ligne adjointe et le coefficient~$1$. Sur les directions non constantes, on obtient $s-1$ valeurs singuli\`eres \'egales \`a $d$ et $s-1$ nulles. Sur le compl\'ement de dimension~$3$, la matrice hermitienne
+\[
+ K(\theta) = \begin{pmatrix} 2L & 0 & B\cos\theta \\ 0 & 0 & iB\sin\theta \\ B\cos\theta & -iB\sin\theta & 1 \end{pmatrix}, \qquad B = \sqrt{2s},
+\]
+agit sur les deux directions constantes, symétrique et antisymétrique, et sur la direction ajoutée.
+Pour vérifier que l'on peut atteindre la norme cherchée, posons
+$\delta=4m^2-d^2=1+m/(m+d)>4/3$. On a
+$4L^2=4+(m^2-2)\delta>m^2$. D'autre part $d<2m$ entraîne
+$d^2>2q>4s$, d'où $4L^2<d^2$.
+Après changement de phase de la deuxième coordonnée,
+$K(\theta)$ est réelle à coefficients positifs ou nuls pour
+$0\le\theta\le\pi/2$. Sa norme est donc sa plus grande valeur propre,
+par le quotient de Rayleigh appliqué aux modules des coordonnées.
+À $\theta=0$, elle dépasse $d$, puisque
+\[
+ (d-2L)(d-1)<(d-m)(d-1)=q-(d-m)<2s=B^2,
+\]
+où $d>m+1$ se vérifie dans l'équation quadratique.
+À $\theta=\pi/2$, elle est strictement inférieure à $d$ puisque
+$2L<d$ et $d(d-1)=q+(m-1)d>B^2$.
+Par continuité, une valeur intermédiaire fournit la dernière
+valeur singulière, portant leur multiplicité à $s=q-m^2$.
+\end{proof}
+
+Ainsi, pour $m$ puissance de deux, les produits tensoriels de la
+matrice de Hadamard d'ordre deux épuisent la bande entière.
+L'hypothèse porte sur un moyen de border le carré. La nécessité
+d'une telle matrice réelle ne découle nullement du problème complexe.
 
 \section{Un anneau de fusion qui sépare les tests combinés}\label{sec:combined-fusion-tests}
 
@@ -8087,61 +8160,52 @@ Dans l'hexagone, considérons les termes qui contiennent à la fois les variable
 car l'on passe de $V(AB)$ à $(VA)B$, puis à $(AV)B$, $A(VB)$, $A(BV)$, enfin $(AB)V$. Multiplier à gauche et à droite par $S$ donne \eqref{eq:half}. Les supports ne contenant qu'une seule des variables $A,B$ se réduisent à l'égalité du demi-tressage avec lui-même par les contraintes d'unité ; le support sans ces variables est l'identité. Ainsi l'équation est aussi suffisante.
 \end{proof}
 
-\begin{theorem}[Centre trivial des produits groupaux]\label{th:center}
-Pour $|G|>1$, le centre de Drinfeld de $\mathcal C_G$ est équivalent à la catégorie monoïdale terminale. En particulier, $\mathcal C_G$ n'admet aucun tressage.
+\subsection{Un vecteur commun à tous les hexagones}
+
+Dans le cas groupal, le neutre $e$ a ceci de particulier que
+$T(x\otimes e)=e\otimes x$. Il suffit de ce seul vecteur pour
+interdire le demi-tressage. Le pentagone le fournit même quand
+on ne dispose d'aucun groupe.
+
+\begin{theorem}[Disparition du centre pour tout pentagone inversible fini]
+\label{thm:drinfeld-general}\label{th:center}
+Soit $M$ un espace vectoriel non nul de dimension finie sur un corps quelconque $k$, et soit $T \in \operatorname{GL}(M \otimes M)$ une solution de l'\'equation du pentagone du chapitre~\ref{chap:polynomial}. Si $\dim_k M > 1$, le centre de Drinfeld de $\mathcal C_{(M,T)}$ est \'equivalent \`a la cat\'egorie terminale : aucun objet non nul n'admet de demi-tressage inversible.
 \end{theorem}
+
 \begin{proof}
-Écrivons $e$ pour le neutre du groupe et décomposons $U$ en blocs par rapport à $K=k\oplus\bigoplus_{g\in G}V_g$ :
+Notons $P$ la permutation des deux facteurs et $F = PT$. Dans les conventions du chapitre, $F_{23} F_{13} F_{12} = F_{12} F_{23}$, de sorte que $\Phi = PFP = TP$ satisfait $\Phi_{12} \Phi_{13} \Phi_{23} = \Phi_{23} \Phi_{12}$. D'apr\`es le th\'eor\`eme~5.7 de Davydov~\cite{davydov}, l'espace porteur d'une solution inversible de dimension finie s'identifie \`a $H \otimes M_H$, o\`u $H$ est une alg\`ebre de Hopf de dimension finie et $M_H = \{e \in M : \Phi(e \otimes x) = e \otimes x \ \forall x \in M\}$. Comme $M \neq 0$, on a $M_H \neq 0$ : il existe donc $e \neq 0$ tel que
+\begin{equation}
+\label{eq:pentagon-fixed-e}
+ T(x \otimes e) = e \otimes x \qquad \text{pour tout } x \in M.
+\end{equation}
+Reprenons les espaces du lemme~\ref{lem:half} : $K = k \oplus (V \otimes M)$, $W = M \oplus (V \otimes M \otimes M)$ et $S = \id_M \oplus (\id_V \otimes T)$. Un demi-tressage est donn\'e par $U \in \operatorname{GL}(K)$ satisfaisant l'hexagone $S U_{\mathrm{ext}} S = U_{\mathrm{int}} S U_{\mathrm{int}}$. D\'efinissons les deux injections $j_i, j_o : K \to W$ par
 \[
- U(1)=a+\sum_r c_r\otimes r,\qquad
- U(v\otimes g)=b_g(v)+\sum_r D_{r,g}(v)\otimes r.
+ j_i(1) = j_o(1) = [e], \qquad j_i(v \otimes x) = (v, x, e), \qquad j_o(v \otimes x) = (v, e, x).
 \]
-Ici $a\in k$, $c_r\in V$, $b_g:V\to k$ et $D_{r,g}:V\to V$. Pour $h\in G$, écrivons $[h]$ pour le vecteur $h$ dans le premier terme de $W$, et $(v,g,h)$ pour un tenseur dans le second. On a
-\begin{align*}
- S[h]&=[h],& S(v,g,h)&=(v,h,gh),\\
- U_{\rm int}[h]&=a[h]+\sum_r(c_r,r,h),&
- U_{\rm int}(v,g,h)&=b_g(v)[h]+\sum_r(D_{r,g}v,r,h),\\
- U_{\rm ext}[g]&=a[g]+\sum_r(c_r,g,r),&
- U_{\rm ext}(v,g,h)&=b_h(v)[g]+\sum_r(D_{r,h}v,g,r).
-\end{align*}
-Comparons dans \eqref{eq:half} les coefficients de la sortie $(\cdot,r,sh)$ pour l'entrée $(v,g,h)$. Le membre gauche donne $D_{r,gh}v$ si $sh=hr$, et zéro sinon. Le membre droit donne $D_{r,h}D_{s,g}v$ plus, si $s=e$, le terme $c_rb_g(v)$. Pour tout $s\ne e$, cela donne
-\begin{equation}\label{eq:D}
- D_{r,h}D_{s,g}=\begin{cases}D_{r,gh}&s=hrh^{-1},\\0&\text{sinon}.\end{cases}
-\end{equation}
-Les coefficients de $[sh]$ sur cette même entrée donnent, pour $s\ne e$,
-\begin{equation}\label{eq:bD} b_hD_{s,g}=0.\end{equation}
-Enfin, en prenant l'entrée $[h]$ et la sortie $(\cdot,r,sh)$, toujours pour $s\ne e$, on obtient
-\begin{equation}\label{eq:Dc}
- D_{r,h}c_s=\begin{cases}c_r&s=hrh^{-1},\\0&\text{sinon}.\end{cases}
-\end{equation}
-
-Fixons un seul $s\ne e$. Dans \eqref{eq:D}, prenons $r=s$ et $h=e$ : $D_{s,e}$ agit comme l'identité sur l'image de chaque $D_{s,g}$. De même, \eqref{eq:Dc} montre qu'il fixe $c_s$. Or la surjectivité de $U$ sur la composante de sortie $V_s$ implique que ces images et $c_s$ engendrent $V$. Donc $D_{s,e}=1_V$.
-
-L'équation \eqref{eq:bD} avec $g=e$ impose alors $b_h=0$ pour tout $h$. L'équation \eqref{eq:D}, cette fois avec $r=e$ et $g=e$, impose $D_{e,h}=0$ pour tout $h$, car $s\ne e=h e h^{-1}$. Si $V\ne0$, l'opérateur $U$ ne peut être inversible : avec tous les $b_h$ nuls, sa matrice est triangulaire par blocs, et son bloc de $V\otimes M$ vers lui-même a une ligne entière de blocs nuls. On en déduit $V=0$.
-
-Pour $V=0$, $U$ est un scalaire inversible $a$. L'équation \eqref{eq:half} sur $W=M$ donne $a=a^2$, donc $a=1$. Il existe ainsi exactement un objet central à isomorphisme près, l'unité, dont l'ensemble des endomorphismes est un singleton. Si un tressage existait, chaque $V$ fournirait un objet central par restriction du tressage, ce qui est impossible.
+L'\'equation~\eqref{eq:pentagon-fixed-e} donne $S j_i = j_o$, tandis que les d\'efinitions de $U_{\mathrm{int}}$ et $U_{\mathrm{ext}}$ donnent $U_{\mathrm{int}} j_i = j_i U$ et $U_{\mathrm{ext}} j_o = j_o U$. En composant l'hexagone \`a droite par $j_i$ puis en simplifiant par $U$ inversible, on obtient $S j_o = U_{\mathrm{int}} j_o$. \'Evalu\'ee en $1$, cette identit\'e impose $U(1) = 1$. En \'ecrivant $U(v \otimes e) = b(v \otimes e) + D(v \otimes e)$ dans $K = k \oplus (V \otimes M)$, on trouve pour tout $x \in M$ :
+\[
+ v \otimes T(e \otimes x) = b(v \otimes e)[x] + D(v \otimes e) \otimes x.
+\]
+Les deux composantes imposent $b(v \otimes e) = 0$ et, pour $x = e$, $D(v \otimes e) = v \otimes e$ puisque $T(e \otimes e) = e \otimes e$. Si $v \neq 0$, il en r\'esulte $T(e \otimes x) = e \otimes x$ pour tout $x \in M$, ce qui, combin\'e \`a~\eqref{eq:pentagon-fixed-e} et \`a l'injectivit\'e de $T$, entra\^ine $e \otimes x = x \otimes e$ pour tout $x \in M$, impossible d\`es que $\dim_k M > 1$. Par cons\'equent $V = 0$ ; alors $U$ est un scalaire inversible $a$ tel que $a = a^2$, donc $a = 1$. L'espace nul n'a qu'un endomorphisme.
 \end{proof}
 
-\subsection{Deux autres frontières du centre}
+En particulier, pour
+$|G|>1$, la catégorie $\mathcal C_G$ n'admet aucun tressage,
+car tout objet en deviendrait central.
+
+\subsection{Les deux petites multiplicités}
 \begin{proposition}
 Les centres des produits déformés suivants se calculent explicitement.
 \begin{itemize}
 \item Pour $M=0$, c'est-à-dire le biproduit ordinaire, les objets centraux sont les paires $(V,a)$, $a\in k^\times$. Un morphisme entre deux paires existe seulement si leurs scalaires coïncident, auquel cas tout morphisme linéaire convient. Le produit central est $(V\oplus V',aa')$.
 \item Pour $\dim M=1$, le seul associateur est le canonique et le centre est équivalent à la catégorie elle-même par l'oubli du demi-tressage.
-\item Pour $T=P$ et $\dim M>1$, le centre est trivial, même si $T$ n'est pas de type groupal pour un groupe non trivial.
 \end{itemize}
 \end{proposition}
 \begin{proof}
 Si $M=0$, le demi-tressage est l'identité sur $V$ et une homothétie inversible de rapport $a$ sur la variable $A$. Il n'y a aucun support $AB$ dans l'hexagone ; chacun des deux supports simples porte $a$, donc aucune condition supplémentaire. La naturalité centrale sur $f:V\to V'$ impose $a=a'$ en évaluant sur $A=k$, et le produit compose les deux homothéties.
 
 Si $\dim M=1$, l'équation du pentagone force $T=1$. Dans \eqref{eq:half}, les deux copies de $U$ s'identifient, et $S=1$ ; on obtient $U=U^2$, donc $U=1$.
-
-Si $T=P$, $S$ est une involution qui conjugue $U_{\rm ext}$ en $U_{\rm int}$. L'équation \eqref{eq:half} devient $U_{\rm int}=U_{\rm int}S U_{\rm int}$ ; par inversibilité, $U_{\rm int}=S$. Mais $U_{\rm int}$ laisse fixe le facteur extérieur $M$ : sur une entrée $(v,g,h)$ avec $v\ne0$ et $g,h$ indépendants, l'opérateur $S$ échange les deux facteurs et ne possède pas cette propriété. Donc $V=0$, et l'argument $a=a^2$ termine.
 \end{proof}
-
-\begin{question}
-Existe-t-il un opérateur inversible $T$ satisfaisant \eqref{eq:pent} avec $\dim M>1$ dont le centre possède un objet non nul ? La formulation précise est maintenant une question d'existence d'un $U$ inversible satisfaisant \eqref{eq:half}. La classification des solutions du pentagone par des algèbres de Hopf et les solutions ensemblistes à produit de groupes appariés offrent des familles sur lesquelles examiner cette condition.
-\end{question}
 
 \section{Monoïdes, familles de multiplications et actions partielles}
 Le centre ne distingue donc pas les groupes non triviaux de la construction précédente. Les monoïdes internes, en revanche, donnent accès à une autre structure de ce groupe.
@@ -8319,7 +8383,7 @@ Prenons $L=k^G$ muni de la base $(\delta_x)_{x\in G}$ et posons
 Alors $Q(\delta_x\otimes\delta_y)=xy^{-1}\otimes\delta_y$, ce qui est une permutation de bases. La relation d'associativité se vérifie sur les bases : les deux membres sont non nuls exactement si $x=gy$ et $y=hz$, et valent alors $\delta_z$. Ainsi chaque $\mathcal C_G$ admet un foncteur fort monoïdal fidèle vers $\mathcal C_{\{e\}}$, dont le facteur de dimension est $|G|$. Il n'est pas une équivalence pour $|G|>1$.
 \end{example}
 
-\subsection{Le produit au neutre possède une unité}
+\subsection{Lorsque le produit au neutre possède une unité}
 La classification précédente ne suppose pas de multiplication unitaire au sens ordinaire. Nous examinons le sous-problème où $*_e$ possède une unité, notée $1$. L'unité monoïdale de $\mathcal C_G$ demeure cependant l'espace nul : les deux notions doivent rester distinctes.
 
 \begin{theorem}[Réduction au problème galoisien]\label{ext:galois}
@@ -8437,10 +8501,94 @@ III&$u$&$v$&$v$&$u+v$&$u$&$v$&$u+v$&$u$
 \end{center}
 La première classe est précisément la famille du théorème~\ref{ext:nonunit}. Les deux autres ont pour algèbres au neutre $\mathbb F_2\times\mathbb F_2$ et $\mathbb F_4$, avec les actions respectives d'échange des facteurs et de Frobenius. Le calcul peut être répété en choisissant successivement quatre colonnes indépendantes dans $\mathbb F_2^4$, en évaluant les relations sur les bases, puis en prenant les orbites sous les six matrices de $\operatorname{GL}_2(\mathbb F_2)$. Les orbites ont respectivement six, trois et trois éléments ; les six structures non unitaires forment donc une seule classe. Le calcul des trois orbites est détaillé en annexe~\ref{app:orbits-f2}. Il s'agit ici d'un calcul exhaustif sur ce corps, non d'une classification sur sa clôture algébrique.
 
-\begin{question}
-Classifier toutes les réalisations non unitaires du théorème~\ref{ext:fiber}. Le lemme~\ref{ext:leftfaith} exclut tout annulateur à gauche pour le produit au neutre, mais la famille du théorème~\ref{ext:nonunit} montre qu'un annulateur à droite peut subsister. Une cible intermédiaire est la classification des réalisations où ce produit possède une unité à droite. Peut-on les décrire à partir d'une algèbre galoisienne et d'un module supplémentaire, ou existe-t-il des structures qui ne sont ni de type galoisien ni de type régulier non unitaire ?
-\end{question}
+\section{L'unité à droite et l'algèbre des translations}
+\label{sec:fiber-classification}
 
+Dans la première classe, la multiplication perd une unité d'un seul
+côté. Faut-il l'attribuer au choix du corps ou à la petitesse du groupe ?
+Les translations à gauche permettent de retrouver une algèbre unitaire
+plus grande, dans laquelle l'asymétrie se lit sur un idéal.
+\begin{theorem}[Classification structurelle sur un corps quelconque]
+\label{thm:fiber-structure}
+Soient $k$ un corps arbitraire et $G$ un groupe fini. Toute famille admissible $(L, *_g)_{g \in G}$ du th\'eor\`eme~\ref{ext:fiber} poss\`ede automatiquement une unit\'e \`a droite pour $*_e$. \`A isomorphisme pr\`es, ces familles correspondent bijectivement aux donn\'ees suivantes :
+\begin{enumerate}
+\item une $k$-alg\`ebre unitaire semi-simple $E$ de dimension finie ;
+\item une action \`a droite $\sigma$ de $G$ sur $E$ par automorphismes d'alg\`ebre ($\sigma_h \sigma_g = \sigma_{gh}$) ;
+\item un id\'eal \`a gauche fid\`ele $A = Ep$ de $E$ ($p^2 = p$) de dimension $\dim_k A = |G|$ ;
+\item la bijectivit\'e de l'application canonique
+\[
+ Q_E : A \otimes_k E \longrightarrow \prod_{g \in G} E, \qquad a \otimes b \longmapsto \bigl(\sigma_g(a) b\bigr)_{g \in G}.
+\]
+\end{enumerate}
+Les produits sur $A$ sont donn\'es par $a *_g b = \sigma_g(a) b$. Deux tels triplets sont \'equivalents exactement par un isomorphisme d'alg\`ebres $G$-\'equivariant envoyant $A$ sur $A'$. Le produit $*_e$ poss\`ede une unit\'e bilat\'erale si et seulement si $A = E$.
+\end{theorem}
+
+\begin{proof}
+Gardons les notations du lemme~\ref{ext:leftfaith}. L'identité
+$\rho_h(\rho_g(a)b)=\rho_{gh}(a)\rho_h(b)$ fait de $Q$ un opérateur
+qui distingue simultanément toutes les translations.
+
+Soit $E \subseteq \End_k(L)$ la sous-alg\`ebre unitaire engendr\'ee par tous les $\rho_g(a)$. La m\^eme identit\'e s'\'ecrit
+\[
+ Q\bigl(\rho_g(a) \otimes \id_L\bigr) Q^{-1} = \operatorname{diag}_{h \in G} \rho_{gh}(a).
+\]
+Toute relation polynomiale non commutative entre les g\'en\'erateurs est donc pr\'eserv\'ee par la translation $g \mapsto gh$, ce qui d\'efinit un automorphisme $\sigma_h$ de $E$ tel que $\sigma_h(\rho_g(a)) = \rho_{gh}(a)$, formant une action \`a droite de $G$. Le sous-espace $A = \rho_e(L)$ est un id\'eal \`a gauche de $E$ car $\rho_g(a)\rho_e(b) = \rho_e(a *_g b)$, et $\rho_e : L \xrightarrow{\sim} A$ est un isomorphisme $E$-lin\'eaire qui transporte les produits en $a *_g b = \sigma_g(a)b$. Comme $E$ agit fid\`element sur $L$, $A$ est un $E$-module \`a gauche fid\`ele.
+
+Soit $J$ le radical de Jacobson de $E$, stable sous $\sigma$, et soit $W \subseteq L$ un $E$-sous-module simple non nul. Si $\rho_e(a) \in J$, alors $\rho_g(a) \in J$ pour tout $g \in G$, d'o\`u $\rho_g(a)W = 0$ ; pour $w \in W \setminus \{0\}$, on obtient $Q(a \otimes w) = 0$, donc $a = 0$. Ainsi $J \cap A = 0$, et comme $JA \subseteq J \cap A$, $J$ annihile le module fid\`ele $A$, ce qui donne $J = 0$. L'alg\`ebre $E$ est donc semi-simple. Tout id\'eal \`a gauche est engendr\'e par un idempotent $p$, ce qui donne $ap = a$ pour tout $a \in A$ : $p$ est une unit\'e \`a droite pour $*_e$.
+
+L'application $Q_E$ est un morphisme de $E$-modules \`a droite dont le produit tensoriel $- \otimes_E A$ redonne l'isomorphisme $Q : A \otimes_k A \to \prod_g A$. Comme $E$ est semi-simple et $A$ fid\`ele, $A$ contient tous les $E$-modules simples \`a gauche ; le foncteur $- \otimes_E A$ est exact et d\'etecte les isomorphismes, donc $Q_E$ est bijective.
+Réciproquement, $\sigma_h(\sigma_g(a)b)c=\sigma_{gh}(a)\sigma_h(b)c$
+donne l'associativité demandée et la tensorisation de $Q_E$ donne $Q$.
+Il faut encore s'assurer que l'on retrouve toute l'algèbre de départ.
+L'idéal à gauche $\sum_g\sigma_g(A)$ s'écrit $Ef$ avec $f^2=f$.
+Si $f\ne1$, alors $a\otimes(1-f)$ appartient au noyau de $Q_E$
+pour tout $a\in A$. Ainsi $f=1$. L'action sur $A$ étant fidèle,
+les translations engendrent bien $E$. Un isomorphisme des produits
+conjugue les translations et transporte donc le triplet tout entier.
+La réciproque résulte de la formule des produits.
+Enfin une unité à gauche agirait comme $1_E$ sur $A$, donc lui serait
+égale par fidélité. Cela équivaut à $A=E$.
+\end{proof}
+
+\subsection{Entre une droite et l'algèbre entière}
+
+Supposons $E=\End(V)$ et $\sigma_g=\operatorname{Ad}R_g$.
+Un idéal à gauche a la forme $A=V\otimes W$, avec $W\subseteq V^*$.
+Sur les tenseurs de rang un, on a
+\[
+ R_g^{-1}\sigma_g(u\otimes\lambda)(v\otimes\mu)
+       =\lambda(R_g^{-1}v)\,u\otimes\mu .
+\]
+La bijectivité de $Q_E$ se ramène donc exactement à celle de
+\[
+ W\otimes V\longrightarrow k^G,\qquad
+ \lambda\otimes v\longmapsto\bigl(\lambda(R_g^{-1}v)\bigr)_g .
+\]
+La dimension de $W$ peut être strictement comprise entre un et celle de $V$.
+
+
+\begin{example}[R\'ealisation strictement interm\'ediaire en dimension~$8$]
+Prenons $G=(\mathbb Z/2\mathbb Z)^3$, $V=\mathbb Q^2\oplus\mathbb Q^2$ et
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix},\qquad
+ R_{(a,b,c)}=\operatorname{diag}(X^aZ^b,(-1)^cX^aZ^b).
+\]
+Les $R_g$ se multiplient à un signe près, et leurs conjugaisons
+définissent donc une action du groupe abélien $G$. Prenons
+$W=\{(\lambda,\lambda):\lambda\in(\mathbb Q^2)^*\}$.
+Pour $v=(v_+,v_-)$ et $T=X^aZ^b$, le coefficient précédent devient
+\[
+ \lambda(T^{-1}v_+)+(-1)^c\lambda(T^{-1}v_-).
+\]
+La somme et la différence des deux valeurs en $c$ séparent les
+deux copies de $\mathbb Q^2$. Sur chacune, les quatre matrices
+$T^{-1}$ forment une base de $M_2(\mathbb Q)$, de sorte que la
+dualité de trace donne l'isomorphisme voulu. On obtient
+$\dim A=8$ et $\dim E=16$. Les éléments de $A$ dont
+l'image est contenue dans $\{(v,-v)\}$ forment
+un annulateur à droite non nul.
+\end{example}
 \section{Copie naturelle et cohérence}
 La condition (C) a maintenant un contre-exemple explicite, au chapitre~\ref{chap:natural-supplement}. La construction de l'idempotent de reconstruction reste valable et donne un véritable produit dans la complétion de Karoubi. Il s'agit à présent de classifier les produits déformés selon leurs degrés, leur associateur et leurs demi-tressages. La question posée plus haut sur les cycles concerne le passage de la classification des lois numériques à la classification des bifoncteurs polynomiaux à plusieurs couleurs.
 
@@ -10668,14 +10816,2651 @@ strictement positifs obtenus par un mélange assez petit avec $W_{3N}$
 conservent l'obstruction. Nous ne prétendons pas avoir déterminé le
 rayon de ce voisinage.
 
-\section{Questions sur l'activation}
-Les résultats précédents sont des énoncés munis de démonstrations.
-Leur priorité bibliographique demeure à établir. Il serait intéressant
-de déterminer, lorsque $\gcd(N,r)>1$, si la condition
-$r\mid N^{n-1}k$ peut effectivement permettre une activation nouvelle
-avec $k>r$ non divisible par $r$. La question des poids inégaux demande
-une classification des familles complémentaires d'isométries partielles
-plates : le lemme~\ref{act:flat3} n'en résout qu'un premier cas.
+\section{Deux copies sur une parabole}
+
+La divisibilité du théorème~\ref{act:exact} interdit le niveau $r+1$
+à un tableau uniforme de degré $r>1$ sans rectangle. Que devient
+l'obstruction si l'on demande deux copies de ce même tableau ?
+La réponse tient à la possibilité de faire se rencontrer deux
+amplitudes en quadrature.
+
+\begin{theorem}[Activation sous le carré tensoriel]\label{act:carre-paley}
+Soit $\mathbb F_r$ un corps fini avec $r\equiv3\pmod4$.
+Sur $\mathbb F_r^2$, donnons le poids $1/r$ aux couples $(i,j)$
+tels que $j-i=(t,t^2)$ pour un $t\in\mathbb F_r$, et zéro aux autres.
+Le tableau $B$ ainsi obtenu vérifie
+\[
+ d(B\otimes W_{r+1})=2,\qquad
+ d(B^{\otimes2}\otimes W_{r+1})=1 .
+\]
+\end{theorem}
+\begin{proof}
+La différence de deux points distincts de la parabole détermine
+la différence et la somme de leurs abscisses. Le support est donc
+sans rectangle, ce qui donne la première égalité. De chaque côté,
+les voisins d'un sommet portent une fois chacun les $r$ éléments
+du corps comme première coordonnée. Notons celle-ci $a(j)$ pour
+les colonnes du premier facteur et $b(h)$ pour les lignes du second.
+
+Posons $Q_{xy}=\chi(x-y)$, où $\chi$ est le caractère quadratique
+prolongé par zéro, et $J$ la matrice de uns d'ordre $r$.
+On a $Q^T=-Q$, $QJ=0$ et $QQ^T=rI-J$. En effet, pour $x\ne y$,
+le quotient $(x-z)/(y-z)$ parcourt le corps privé de $1$ quand
+$z\ne y$, d'où le produit scalaire $-1$ des deux lignes.
+On en déduit que les deux matrices
+\[
+ K=\frac Jr+\frac{\mathrm i Q}{\sqrt r},\qquad
+ R=\frac1{\sqrt{r+1}}
+ \begin{pmatrix}1&\mathbf1^T\\ \mathbf1&Q-I\end{pmatrix}
+\]
+sont unitaires. La seconde est réelle. Dans la première, le carré
+du module vaut $1/r^2$ sur la diagonale et $(r+1)/r^2$ ailleurs.
+
+Réservons, dans chaque entrée $(j,l)$, une direction par voisin $i$
+de $j$ et, dans chaque sortie $(i,h)$, une direction par voisin $l$
+de $h$. Pour $(i,l)$ fixé, relions ces $r$ entrées à ces $r$ sorties
+par $K$, aux indices $b(h),a(j)$. Il reste une direction par secteur.
+Pour chaque couple $(h,j)$ tel que $b(h)=a(j)$, relions par un Fourier
+normalisé les dernières directions des $(j,l)$, $l\sim h$, à celles
+des $(i,h)$, $i\sim j$. L'unicité des abscisses dans chaque voisinage
+assure que ces directions sont utilisées une fois chacune.
+La somme orthogonale ainsi formée est unitaire.
+
+Chaque bloc permis contient un coefficient de $K$. Il en reçoit
+un second, de module $1/\sqrt r$, exactement quand le premier est
+diagonal. Multiplions chaque ligne de chaque copie de $K$ par une
+phase qui mette ces deux nombres en quadrature. Il n'y a qu'une
+seule contrainte par ligne. Changeons enfin les bases de tous les
+secteurs par $R$. Chaque contribution est multipliée par
+$\pm1/(r+1)$ et le terme croisé demeure nul, quels que soient les
+signes. En posant $k=r+1$, le module carré obtenu vaut donc
+\[
+ \frac{1}{k^2}\frac{r+1}{r^2}
+ =\frac{1}{k^2}\left(\frac1{r^2}+\frac1r\right)=\frac1{r^2k}.
+\]
+C'est la seconde égalité, coefficient par coefficient.
+\end{proof}
+
+Dès $r=3$, neuf points suffisent. La seconde copie fournit
+précisément les directions qui manquaient à la première.
+On peut chercher, pour deux supports distincts, où se logent
+ces directions avant même d'en choisir les phases.
+\section{Les \'etoiles d'incidence}
+
+\begin{quote}\small\itshape
+L'arithm\'etique d'une dimension ne se lit pas seulement dans les poids
+qu'elle porte. Elle se lit aussi dans la mani\`ere dont les ar\^etes
+peuvent se rassembler autour d'un sommet.
+\end{quote}
+
+Nous consid\'erons deux tableaux bistochastiques $A,B$, de supports sans
+rectangle. Une r\'ealisation en masses, de niveau $k$, est un unitaire
+$U$ dont les blocs de taille $k$ v\'erifient
+\[
+ \|U_{ih,jl}\|_{\mathrm{HS}}^2=k A_{ij} B_{hl}.
+\]
+Il ne faut pas confondre cette condition avec l'unistochasticit\'e de
+$A\otimes B\otimes W_k$ : cette derni\`ere exige que chaque coefficient
+du bloc ait pour module carr\'e $A_{ij}B_{hl}/k$.
+
+\begin{theorem}[Le d\'enominateur comme nombre de branches]
+\label{act:etoiles-incidence}
+Supposons le support de $A$ connexe et celui de $B$ r\'egulier de degr\'e
+$s$. Pour toute r\'ealisation en masses,
+\[
+ k\geq\max\left\{\max_{A_{ij}>0}A_{ij}^{-1},
+                        \max_{B_{hl}>0}B_{hl}^{-1}\right\}.
+\]
+En particulier $k\geq s$. Une r\'ealisation au niveau $s$ existe si et
+seulement si les trois conditions suivantes sont satisfaites :
+\begin{enumerate}
+\item $B_{hl}=1/s$ sur son support ;
+\item les poids de $A$ sont rationnels, de plus petit d\'enominateur
+commun $D$ ;
+\item le graphe biparti du support de $B$ est une r\'eunion disjointe
+\emph{d'ar\^etes} d'\'etoiles $K_{1,D}$.
+\end{enumerate}
+Les \'etoiles peuvent avoir leurs centres des deux c\^ot\'es du graphe.
+Si $A$ est uniforme de degr\'e $r$, alors $D=r$ et l'on obtient m\^eme
+l'unistochasticit\'e de $A\otimes B\otimes W_s$.
+\end{theorem}
+
+\begin{proof}
+\emph{I. Deux d\'ecompositions orthogonales.}
+Dans l'espace d'arriv\'ee de $U$, d\'esignons par $E_{ih}$ les
+projections sur les secteurs de sortie et par $F_{jl}$ les projections
+sur les secteurs d'entr\'ee transport\'ees par $U$. Posons
+\[
+ E_i^1=\sum_h E_{ih},\quad E_h^2=\sum_i E_{ih},\qquad
+ F_j^1=\sum_l F_{jl},\quad F_l^2=\sum_j F_{jl}.
+\]
+L'absence de rectangle donne $[E_i^1,F_j^1]=[E_h^2,F_l^2]=0$.
+En effet, pour $i\ne i'$, dans
+$\sum_j E_i^1 F_j^1 E_{i'}^1=0$, au plus un terme peut ne pas
+s'annuler. Tous s'annulent donc, ce qui donne la premi\`ere commutation ;
+la seconde s'obtient de la m\^eme fa\c{c}on.
+
+Les deux alg\`ebres matricielles involutives
+\[
+ \mathcal A=\operatorname{alg}^*(E_i^1,F_l^2),\qquad
+ \mathcal B=\operatorname{alg}^*(E_h^2,F_j^1)
+\]
+commutent. Sur chaque sous-espace irr\'eductible de leur alg\`ebre jointe,
+leurs images sont deux facteurs matriciels qui agissent sur deux facteurs
+tensoriels distincts. Ainsi, les indices actifs de $E_i^1$ et de $F_j^1$
+forment un rectangle entier dans le support de $A$, et de m\^eme pour
+$E_h^2,F_l^2$ dans celui de $B$. Dans chaque paire, l'un des ensembles
+d'indices actifs est donc un singleton. Si les deux indices de sortie
+sont fixes, les deux alg\`ebres sont commutatives sur ce sous-espace
+et les deux indices d'entr\'ee sont fixes aussi ; de m\^eme dans le
+cas inverse. Il reste deux types de sous-espaces :
+\[
+ \begin{array}{c|cc}
+ &\text{sorties}&\text{entr\'ees}\\ \hline
+ H_{il}&(i,h),\ h\sim l&(j,l),\ j\sim i\\
+ V_{hj}&(i,h),\ i\sim j&(j,l),\ l\sim h.
+ \end{array}
+\]
+On regroupe les morceaux de m\^eme type et l'on attribue arbitrairement
+les morceaux port\'es par une ar\^ete unique \`a l'un des deux types.
+Cette somme orthogonale respecte tous les secteurs d'entr\'ee et de
+sortie. Chaque morceau est un unitaire entre ses sous-espaces d\'edi\'es.
+C'est la forme des tuiles crois\'ees.
+
+\emph{II. La saturation.}
+Fixons une ar\^ete $(h,l)$ du second support. La dimension du morceau
+$H_{il}$ dans la sortie $(i,h)$ est au plus
+\[
+ \sum_j k A_{ij}B_{hl}=kB_{hl},
+\]
+car la norme de Hilbert--Schmidt carr\'ee de toutes les contributions
+\`a cette sortie est sa dimension. Sym\'etriquement, la dimension du
+morceau $V_{hj}$ dans l'entr\'ee $(j,l)$ est au plus $kB_{hl}$.
+Si $kB_{hl}<1$, les deux dimensions enti\`eres sont nulles, donc tous
+les blocs au-dessus de cette ar\^ete sont nuls : contradiction.
+L'\'echange des deux facteurs donne de m\^eme $kA_{ij}\geq1$.
+Cela prouve la minoration, et lorsque $k=s$ chaque poids positif de
+$B$ vaut $1/s$, puisque chaque ligne a $s$ poids de somme un.
+
+Au niveau $s$, les deux dimensions pr\'ec\'edentes valent z\'ero ou un.
+Si la premi\`ere vaut un, la somme des masses horizontales dans cette
+sortie atteint $\sum_j A_{ij}=1$. Chaque bloc au-dessus de $(h,l)$
+et de cette ligne $i$ est donc enti\`erement horizontal. Si elle vaut
+z\'ero, chacun est enti\`erement vertical. Pour une entr\'ee $(j,l)$,
+la m\^eme alternative r\'esulte de la saturation de la dimension
+verticale. En particulier, sur une ar\^ete du premier support, la
+qualification horizontale ou verticale ne d\'epend ni de la ligne ni
+de la colonne choisie. La connexit\'e du premier support la propage
+\`a toutes ses ar\^etes. Ainsi chaque ar\^ete de $B$ poss\`ede un type
+unique $H$ ou $V$, et chaque bloc non nul a rang un.
+
+\emph{III. L'arithm\'etique des centres.}
+Soient $d_H(l)$ le nombre d'ar\^etes horizontales incidentes \`a la
+colonne $l$ et $d_V(h)$ le nombre d'ar\^etes verticales incidentes \`a
+la ligne $h$. Dans la tuile $H_{il}$, le sous-espace d'entr\'ee
+$(j,l)$ a dimension $d_H(l) A_{ij}$. Dans $V_{hj}$, le sous-espace
+de sortie $(i,h)$ a dimension $d_V(h) A_{ij}$. Ces nombres sont entiers
+pour tout $i,j$. Il existe au moins un de ces degr\'es non nul ; tous
+les poids de $A$ sont donc rationnels. Leur plus petit d\'enominateur
+commun $D$ divise chacun des $d_H(l)$ et $d_V(h)$.
+Orientons les ar\^etes horizontales vers leur colonne, les verticales
+vers leur ligne. Chaque degr\'e entrant est multiple de $D$. Il suffit
+alors de r\'epartir les ar\^etes entrantes en paquets de $D$ pour obtenir
+la d\'ecomposition en \'etoiles.
+
+\emph{IV. La construction inverse.}
+Supposons donn\'ee une telle d\'ecomposition. Pour une \'etoile de centre
+$l$ (colonne) et de feuilles $h_1,\ldots,h_D$, fixons une ligne $i$
+de $A$. Dans chacun des secteurs de sortie $(i,h_a)$ r\'eservons une
+ligne complexe. Dans l'entr\'ee $(j,l)$ r\'eservons $D A_{ij}$
+directions. Le nombre total de directions de d\'epart est $D$ ;
+le Fourier normalis\'e $F_D$ les envoie sur les $D$ lignes de sortie.
+Pour une \'etoile centr\'ee en une ligne $h$, faisons l'op\'eration
+sym\'etrique, pour chaque colonne $j$ de $A$ : une direction par
+feuille d'entr\'ee et $D A_{ij}$ directions de sortie.
+
+Dans un secteur de sortie $(i,h)$, les \'etoiles dont $h$ est feuille
+consomment une direction par ar\^ete ; celles dont $h$ est centre
+consomment $\sum_j DA_{ij}=D$ directions chacune. Le degr\'e de $h$
+est $s$, donc exactement $s$ directions sont consomm\'ees. Le m\^eme
+raisonnement vaut aux entr\'ees. On a ainsi une somme directe de
+petites matrices unitaires. Un bloc admissible appartient \`a une
+unique \'etoile et sa masse est $DA_{ij}/D=A_{ij}$, comme voulu.
+
+Enfin, si $A$ est uniforme de degr\'e $r$, alors $D=r$, et chaque
+bloc admissible contient exactement un coefficient non nul, de module
+$1/\sqrt r$, dans les bases choisies. Un changement de base par le
+Fourier $F_s$ de chaque c\^ot\'e transforme ce bloc en un produit
+ext\'erieur de deux vecteurs plats. Chacun de ses $s^2$ coefficients
+a alors pour module carr\'e
+\[
+ \frac1{rs^2}=A_{ij}B_{hl}(W_s)_{ab}.
+\]
+Les blocs interdits restent nuls. Cela ach\`eve la construction plate.
+\end{proof}
+
+\paragraph{La parit\'e comme obstruction.}
+Pour $D=2$, un graphe connexe admet une d\'ecomposition en \'etoiles
+\`a deux branches si et seulement si son nombre d'ar\^etes est pair.
+La n\'ecessit\'e est imm\'ediate. Pour la r\'eciproque, orientons
+arbitrairement le graphe. Le nombre de sommets de degr\'e entrant
+impair est pair, par sommation des degr\'es entrants. On les apparie
+et on renverse les orientations le long d'un chemin entre les deux
+sommets de chaque paire. Seules les parit\'es aux extr\'emit\'es sont
+modifi\'ees. On obtient des degr\'es entrants tous pairs ; les ar\^etes
+entrantes se groupent alors deux par deux.
+
+Il en r\'esulte, pour $A$ uniforme de degr\'e deux et $B$ uniforme de
+degr\'e $s\geq2$, que la r\'ealisation plate au niveau $s$ existe
+exactement lorsque chaque composante de $B$ contient un nombre pair
+d'ar\^etes. Si $s$ est impair, cela signifie un nombre pair de lignes
+dans chaque composante. Cette assertion reste vraie pour un premier
+support non connexe : la condition est la m\^eme dans chacune de ses
+composantes, et l'on recolle les unitaires par somme directe.
+
+\paragraph{Deux figures, un m\^eme degr\'e.}
+Prenons pour $A$ l'incidence normalis\'ee du cycle biparti sur trois
+lignes et trois colonnes, de degr\'e deux. Consid\'erons, sur
+$\mathbb Z/N\mathbb Z$, le support $l-h\in\{0,1,3\}$.
+Pour $N=7$, c'est l'incidence du plan de Fano : les six diff\'erences
+non nulles sont distinctes et \`a elles seules \`epuisent les six
+r\'esidus non nuls. Il poss\`ede vingt et une ar\^etes ; le niveau
+$k=3$ est interdit, m\^eme en masses. Pour $N=8$, les six diff\'erences
+restent distinctes, mais les vingt-quatre ar\^etes peuvent se grouper
+par paires. Explicitement, les lignes paires prennent leurs ar\^etes
+vers $h$ et $h+1$ ; chaque colonne re\c{c}oit exactement une de ces
+ar\^etes. Les deux autres ar\^etes de chaque colonne forment une
+nouvelle paire. Le th\'eor\`eme donne alors un unitaire plat au niveau
+$3$ avec $A$ identique. Le premier facteur ne peut pourtant pas
+\^etre r\'ealis\'e seul au niveau $3$, puisque $2$ ne divise pas $3$.
+
+\paragraph{Une construction sans restriction de parit\'e.}
+Pour tout $D\geq2$ et tout $s\geq D$, il existe un support connexe
+$s$-r\'egulier sans rectangle d\'ecomposable en \'etoiles $K_{1,D}$.
+Voici une construction cyclique. Choisissons $s$ entiers
+$0=a_0<a_1=1<\cdots<a_{s-1}$ avec $a_j>2a_{j-1}$ pour $j\geq2$,
+et $a_j\equiv j\pmod D$ pour $j<D$. Les diff\'erences positives sont
+toutes distinctes : celles qui se terminent en $a_j$ sont toutes
+strictement plus grandes que $a_{j-1}$, donc distinctes des diff\'erences
+ant\'erieures. Prenons un multiple $N$ de $D$ strictement sup\'erieur
+\`a $2a_{s-1}$ ; le support $l-h\in\{a_0,\ldots,a_{s-1}\}$ sur
+$\mathbb Z/N\mathbb Z$ est sans rectangle et connexe, gr\^ace aux
+d\'ecalages $0,1$.
+
+\'Ecrivons $s=qD+t$, $0\leq t<D$. Dans $t$ classes de r\'esidus
+de lignes modulo $D$, prenons les $D$ ar\^etes associ\'ees aux
+premiers d\'ecalages et orientons-les vers leur ligne. Chaque colonne
+est alors incidente \`a exactement $t$ ar\^etes ainsi choisies,
+puisque les premiers d\'ecalages forment un syst\`eme complet de
+r\'esidus. Les autres $s-t=qD$ ar\^etes de chaque colonne se
+groupent en \'etoiles de taille $D$. Cela termine la construction.
+
+En particulier, pour chaque $2\leq r<s$ tel que $r\nmid s$,
+tout tableau uniforme de degr\'e $r$ sans rectangle peut \^etre
+activ\'e au niveau $s$ par un second tableau uniforme connexe de
+degr\'e $s$ convenablement choisi, bien que le premier ne soit pas
+unistochastique \`a ce niveau. Cette famille ne fait appel ni \`a une
+hypoth\`ese d'existence de matrices de Hadamard r\'eelles, ni \`a une
+construction sur un corps fini. Le m\^eme argument en masses vaut
+pour les poids rationnels de d\'enominateur commun $D$.
+
+\subsection{Le triangle et le d\'enominateur}
+
+La r\'ealisation des masses d'un tableau et celle de ses coefficients
+ne sont pas deux formulations \`a peu pr\`es \`equivalentes d'un m\^eme
+probl\`eme. Il arrive qu'une dimension enti\`ere soit autoris\'ee par la
+premi\`ere, mais interdite par la g\'eom\'etrie des phases dans la seconde.
+
+\begin{lemma}[Le triangle dans un espace plat]
+Soit $R\in M_{3,s}(\mathbb C)$ tel que
+\[
+ RR^*=I_3-\tfrac13 J_3,\qquad
+ |R_{ax}|^2=\frac{2}{3s}\quad(1\leq a\leq3,\ 1\leq x\leq s),
+\]
+o\`u $J_3$ est la matrice dont tous les coefficients valent un.
+Une telle matrice existe si et seulement si $s$ est pair.
+\end{lemma}
+\begin{proof}
+Puisque $RR^*\mathbf1=0$, on a $R^*\mathbf1=0$. Chaque colonne,
+apr\`es multiplication par un scalaire de module convenable, est donc
+un triplet de nombres de module un et de somme nulle. Or trois tels
+nombres forment les sommets d'un triangle \`equilat\'eral : si le
+premier est ramen\'e \`a un, les deux autres sont $\omega,\omega^2$,
+dans l'un ou l'autre ordre, o\`u $\omega=e^{2\pi i/3}$.
+Soient $n_+$ et $n_-$ les nombres de colonnes des deux types.
+Le coefficient $(1,2)$ de $RR^*$ vaut
+\[
+ \frac{2}{3s}(n_+\omega^2+n_-\omega)=-\frac13.
+\]
+Sa partie imaginaire impose $n_+=n_-$, donc $s$ est pair.
+R\'eciproquement, prendre $s/2$ colonnes de chacun des deux types,
+toutes multipli\'ees par $\sqrt{2/(3s)}$.
+\end{proof}
+
+\begin{theorem}[Une obstruction de phase invisible aux masses]
+\label{act:triangle-phase}
+Soit $A$ un tableau bistochastique de support connexe sans rectangle,
+dont les coefficients positifs appartiennent \`a $\{1/3,2/3\}$,
+et dont au moins un coefficient vaut $2/3$. Soit $B$ un tableau
+uniforme sur un support $s$-r\'egulier sans rectangle, $s\geq3$.
+\begin{enumerate}
+\item Au niveau $s$, le produit $A\otimes B$ est r\'ealisable en
+masses si et seulement si le support de $B$ est d\'ecomposable en
+\'etoiles de trois ar\^etes.
+\item Si $s$ est impair, dans toute r\'ealisation plate au niveau $s$,
+les orientations satur\'ees du th\'eor\`eme des \'etoiles d'incidence
+ne peuvent avoir de centre de degr\'e entrant trois.
+\item Pour $s=3$ ou $5$, aucune r\'ealisation plate au niveau $s$
+n'existe, m\^eme si la condition sur les masses est satisfaite.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Le premier point est le th\'eor\`eme des \'etoiles d'incidence,
+appliqu\'e avec le d\'enominateur $D=3$. Dans toute r\'ealisation,
+la saturation y impose un type horizontal ou vertical sur chaque
+ar\^ete du second support, des degr\'es entrants multiples de trois,
+et des petits blocs de rang un.
+
+Supposons qu'il existe un centre horizontal de degr\'e entrant trois,
+\`a la colonne $l$. Choisissons une ligne $i$ de $A$ contenant un poids
+$2/3$. Elle contient exactement deux poids, $1/3$ et $2/3$, aux
+colonnes $j_1,j_2$. La tuile horizontale $(i,l)$ est un unitaire
+entre un espace d'entr\'ee d\'ecompos\'e en dimensions un et deux
+et trois droites de sortie (une par feuille du centre).
+
+Dans une r\'ealisation plate, les vecteurs unitaires de ces droites
+sont plats : un bloc non nul de rang un et de modules constants
+est le produit ext\'erieur de deux vecteurs plats, \`a normalisation
+pr\`es. En prenant les trois droites comme lignes de la tuile, et en
+conservant les $s$ coordonn\'ees physiques de chacun des deux secteurs
+d'entr\'ee, les deux morceaux de cette tuile s'\'ecrivent $L,R$ avec
+\[
+ LL^*+RR^*=I_3,\qquad
+ \operatorname{rang}L=1,\qquad
+ |L_{ax}|^2=\frac1{3s},\quad |R_{ax}|^2=\frac2{3s}.
+\]
+En effet, le carr\'e de la norme de la ligne correspondante est
+$1/3$ ou $2/3$, par la masse de son bloc. Les trois lignes de $L$
+sont proportionnelles, et leurs normes sont toutes $1/\sqrt3$.
+En modifiant les phases des trois lignes simultan\'ement dans $L,R$,
+on obtient $LL^*=J_3/3$. Le lemme impose donc que $s$ soit pair.
+Un centre vertical se traite par passage \`a l'adjoint, en utilisant
+une colonne de $A$ contenant un poids $2/3$.
+
+Lorsque $s=3$ ou $5$, tout degr\'e entrant strictement positif,
+multiple de trois et au plus $s$, vaut trois. Il y a au moins un
+centre, puisque chaque ar\^ete est orient\'ee. D'o\`u l'impossibilit\'e.
+\end{proof}
+
+\paragraph{Une s\'eparation sur le plan de Fano.}
+Sur trois lignes et trois colonnes, prenons
+$A=(I+2P)/3$, o\`u $P$ est la permutation cyclique d'ordre trois.
+Prenons pour $B$ l'incidence normalis\'ee du plan de Fano, par exemple
+le support $l-h\in\{0,1,3\}$ sur $\mathbb Z/7\mathbb Z$, avec
+poids $1/3$. Les deux supports sont sans rectangle. Toutes les
+ar\^etes de $B$ peuvent se grouper autour des colonnes en \'etoiles
+\`a trois branches. Le niveau trois est donc atteint en masses,
+par des tuiles de Fourier d'ordre trois. Mais le tableau
+$A\otimes B\otimes W_3$ n'est pas unistochastique. Ici l'obstruction
+ne vient ni d'un rang insuffisant ni d'une divisibilit\'e des masses :
+elle vient de l'impossibilit\'e de partager un nombre impair de
+coordonn\'ees entre les deux orientations d'un triangle.
+
+\subsection{Le Fourier divis\'e}
+
+La parit\'e du triangle indique aussi comment construire des phases.
+Il ne s'agit pas de choisir un changement de base plat arbitraire,
+mais de r\'epartir ses caract\`eres de mani\`ere que plusieurs directions
+ne se superposent jamais dans une coordonn\'ee physique.
+
+\begin{lemma}[D\'ecomposition de caract\`eres]
+Soit $s\geq1$, et soient $m_1,\ldots,m_t$ des diviseurs positifs de
+$s$, de somme $s$. Supposons que leurs valeurs distinctes forment
+une cha\^ine pour la divisibilit\'e. Il existe une d\'ecomposition
+orthogonale de $\mathbb C^s$ en sous-espaces $L_a$ de dimensions
+$m_a$, chacun muni d'une base orthonorm\'ee dont les vecteurs ont
+des supports disjoints de taille $s/m_a$ et sont de module
+$\sqrt{m_a/s}$ sur leur support. Les supports d'une telle base
+recouvrent toutes les coordonn\'ees physiques.
+\end{lemma}
+\begin{proof}
+Dans le groupe cyclique $\mathbb Z/s\mathbb Z$, d\'esignons par
+$H_m$ le sous-groupe d'ordre $m$. Il est possible de partitionner
+le groupe en classes $c_a+H_{m_a}$ : traiter les tailles de la
+plus grande \`a la plus petite. Chaque classe d\'ej\`a employ\'ee est
+une r\'eunion de classes de la taille courante, et le nombre total
+de places restantes est suffisant.
+
+Pour la classe $c+H_m$, prenons l'espace engendr\'e par les caract\`eres
+$x\mapsto s^{-1/2}e^{2\pi ijx/s}$, $j\in c+H_m$. Ces espaces sont
+orthogonaux et leur somme est totale. L'espace d'une classe a
+pour autre base les $m$ vecteurs
+\[
+ u_b(x)=\sqrt{\frac ms}\, e^{2\pi i cx/s}
+        \mathbf1_{x\equiv b\pmod m},\qquad 0\leq b<m.
+\]
+L'orthogonalit\'e des caract\`eres, ou leur somme g\'eom\'etrique,
+donne imm\'ediatement l'\'egalit\'e des deux espaces. Les supports de
+cette seconde base sont les classes de r\'esidus modulo $m$.
+\end{proof}
+
+\begin{theorem}[Activation des poids embo\^it\'es]
+\label{act:fourier-divise}
+Soit $A$ un tableau bistochastique de support sans rectangle,
+\`a poids rationnels de plus petit d\'enominateur commun $D$.
+Supposons que les num\'erateurs positifs $DA_{ij}$ forment une
+cha\^ine pour la divisibilit\'e. Notons $m$ leur maximum.
+Soit $B$ uniforme de degr\'e $s$, dont le support sans rectangle
+se d\'ecompose en \'etoiles $K_{1,D}$. Si $m\mid s$, alors
+\[
+ A\otimes B\otimes W_s\quad\text{est unistochastique}.
+\]
+\end{theorem}
+\begin{proof}
+Reprenons la somme directe des tuiles de la construction des
+\'etoiles d'incidence. Dans chaque secteur physique de dimension $s$,
+les sous-espaces \`a r\'eserver ont des dimensions $1$ ou $DA_{ij}$,
+selon que le secteur fournit une feuille ou une partie d'un centre.
+Leur somme est $s$. Avec $1$ ajout\'e, ces dimensions forment encore
+une cha\^ine de diviseurs de $s$. Le lemme permet de les choisir
+avec des bases \`a supports disjoints \`a l'int\'erieur de chaque
+sous-espace.
+
+Sur une \'etoile, pla\c{c}ons comme auparavant le Fourier normalis\'e
+$F_D$ entre ses $D$ directions de d\'epart et ses $D$ directions
+d'arriv\'ee. Consid\'erons un bloc admissible, de poids $A_{ij}=a/D$.
+Il est le morceau d'une seule de ces matrices : un c\^ot\'e dispose
+d'une direction plate, l'autre de $a$ directions \`a supports
+disjoints, de module $\sqrt{a/s}$. Pour chaque coefficient physique,
+exactement une des $a$ directions contribue. Le module du coefficient
+est par cons\'equent
+\[
+ \frac1{\sqrt s}\frac1{\sqrt D}\sqrt{\frac as}
+ =\sqrt{\frac{A_{ij}}{s^2}}.
+\]
+C'est exactement la condition d'unistochasticit\'e demand\'ee.
+Les tuiles sont unitaires et leurs espaces de d\'epart et d'arriv\'ee
+sont des d\'ecompositions orthogonales de l'espace entier. Leur somme
+est donc unitaire, et les blocs interdits restent nuls.
+\end{proof}
+
+\paragraph{Une famille infinie de poids non uniformes.}
+Supposons $1<D$ et $m<D$, ce qui est automatique si le support
+est connexe et non trivial. Choisissons $s\geq D$ tel que $m\mid s$ mais $D\nmid s$.
+Il existe une infinit\'e de tels $s$. La construction cyclique des
+\'etoiles d'incidence donne un second support connexe de degr\'e $s$.
+Le produit est alors plat au niveau $s$, tandis que $A$ seul ne
+peut l'\^etre. En effet, pour un support sans rectangle, chaque
+bloc d'une r\'ealisation en masses est une isom\'etrie partielle
+(les projections de ligne et de colonne commutent). Son poids
+multipli\'e par $s$ est donc entier, ce qui exigerait $D\mid s$.
+
+Ainsi le tableau $(I+2P+4P^3)/7$, o\`u $P$ est le d\'ecalage
+cyclique sur sept points, fournit un exemple de d\'enominateur sept.
+Son support est celui du plan de Fano. Les num\'erateurs $1,2,4$
+poss\`edent justement la
+structure de sous-groupes embo\^it\'es que le Fourier requiert.
+Pour les poids $1/3,2/3$, le th\'eor\`eme s'applique \`a tout $s$ pair.
+Le crit\`ere des \'etoiles est alors n\'ecessaire et suffisant pour
+la r\'ealisation plate au niveau minimal. Aux niveaux impairs trois
+et cinq, au contraire, les phases imposent une obstruction
+suppl\'ementaire, alors m\^eme que le crit\`ere des masses peut \^etre
+satisfait.
+
+\subsection{La parit\'e des plans}
+
+\begin{lemma}[Plans plats]
+Soit $L\in M_{d,s}(\mathbb C)$ une isom\'etrie partielle de rang deux,
+\`a coefficients de module constant. Au moins l'un des entiers $d,s$
+est pair. Plus pr\'ecis\'ement, ou bien ses lignes se r\'epartissent en
+deux familles proportionnelles, orthogonales entre elles et de m\^eme
+cardinal, ou bien ses colonnes poss\`edent cette propri\'et\'e.
+\end{lemma}
+\begin{proof}
+Le module commun vaut $\sqrt{2/(ds)}$. Divisons provisoirement les
+coefficients par ce module et multiplions chaque colonne par une phase
+pour que la premi\`ere de deux lignes ind\'ependantes soit $\mathbf1$.
+L'autre est alors $(z_1,\ldots,z_s)$, avec $|z_j|=1$. Une ligne
+quelconque est $(a+bz_j)_j$. La condition de module un implique
+\[
+ 2\operatorname{Re}(\overline a b z_j)=1-|a|^2-|b|^2.
+\]
+Si les $z_j$ prennent au moins trois valeurs, une droite ne pouvant
+couper le cercle unit\'e en trois points, on a $\overline a b=0$.
+Toutes les lignes appartiennent donc aux deux droites initiales.
+Sinon les $z_j$ prennent exactement deux valeurs, puisque les lignes
+sont ind\'ependantes, et les colonnes appartiennent \`a deux droites.
+
+Revenons au module initial et supposons, par exemple, que les lignes
+appartiennent \`a deux droites. En absorbant les phases, on peut \`a
+permutation de lignes pr\`es \'ecrire $L=UV$, o\`u les deux colonnes de
+$U$ sont les indicatrices des classes, normalis\'ees, et les deux lignes
+de $V$ sont leurs repr\'esentantes multipli\'ees par les racines carr\'ees
+des cardinaux. Puisque $U^*U=I_2$ et que les deux valeurs singuli\`eres
+non nulles de $L$ valent un, $VV^*=I_2$. Les repr\'esentantes sont donc
+orthogonales, et les normes unitaires de ces lignes donnent, pour le
+cardinal $n_a$ de chaque classe, $n_a s\,2/(ds)=1$. Ainsi $n_a=d/2$.
+Le cas des colonnes se traite par transposition.
+\end{proof}
+
+Cette condition de parit\'e est optimale : si $d$ est pair et $s\geq2$,
+prendre deux lignes plates orthonormales du Fourier d'ordre $s$, les
+r\'ep\'eter $d/2$ fois chacune et les multiplier par $\sqrt{2/d}$.
+Le cas $s$ pair s'obtient en transposant.
+
+\begin{theorem}[Le septi\`eme niveau]
+Soit $A$ un tableau bistochastique de support connexe sans rectangle,
+dont les poids positifs sont $1/3$ ou $2/3$, avec au moins un poids
+$2/3$. Si $B$ est uniforme de degr\'e $s$ sur un support sans rectangle,
+le tableau $A\otimes B\otimes W_s$ n'est pas unistochastique pour
+$s=3,5,7$.
+\end{theorem}
+\begin{proof}
+Le th\'eor\`eme des \'etoiles d'incidence (\ref{act:etoiles-incidence})
+impose une orientation des ar\^etes de $B$ vers des centres de degr\'e
+entrant multiple de trois. Le lemme du triangle exclut tout centre
+de degr\'e entrant trois lorsque $s$ est impair. Si $s=7$, il ne reste
+que le degr\'e six. Supposons un tel centre horizontal et choisissons
+une ligne de $A$ contenant $2/3$. Ses deux poids sont $1/3$ et $2/3$.
+La tuile, exprim\'ee dans les six droites plates de sortie, poss\`ede
+deux morceaux $L,R\in M_{6,7}(\mathbb C)$, de rangs deux et quatre,
+v\'erifiant
+\[
+ LL^*+RR^*=I_6,\qquad
+ |L_{ax}|^2=\frac1{21},\qquad |R_{ax}|^2=\frac2{21}.
+\]
+Les deux Gram sont des projections : ils correspondent aux deux
+sous-espaces orthogonaux d'entr\'ee de la tuile unitaire. Le lemme,
+appliqu\'e \`a $L$, impose deux triplets de lignes proportionnelles
+car sept est impair. Apr\`es permutation et changement de phase des
+lignes, $LL^*=(J_3/3)\oplus(J_3/3)$. Chaque restriction de $R$ \`a
+l'un des triplets a alors pour Gram $I_3-J_3/3$, et tous ses
+coefficients ont pour module carr\'e $2/(3\cdot7)$. Le lemme du triangle
+imposerait que sept soit pair. Un centre vertical se traite par
+passage \`a l'adjoint en prenant une colonne de $A$ contenant $2/3$.
+Il faut pourtant qu'il y ait un centre non vide. Contradiction.
+\end{proof}
+
+Le m\^eme argument exclut les centres de degr\'e entrant six \`a tout
+niveau minimal impair. Plus g\'en\'eralement, si $D\geq5$ est impair,
+$A=(2I+(D-2)P)/D$ pour un cycle de longueur au moins trois, et
+$D\leq s<2D$ est impair, le crit\`ere des \'etoiles permet des
+r\'ealisations en masses mais toute r\'ealisation plate est impossible :
+chaque centre non vide a $D$ branches et le morceau de poids $2/D$
+serait une isom\'etrie partielle plate de rang deux de taille $D\times s$.
+La condition sur les masses est ici celle du th\'eor\`eme des \'etoiles ;
+le support $B$ doit effectivement admettre la d\'ecomposition.
+
+\subsection{Quatre directions dans cinq coordonn\'ees}
+
+Le passage de trois \`a quatre branches change la nature de l'obstruction.
+Nous allons obtenir une activation impaire que les classes de Fourier
+embo\^it\'ees ne permettent pas de produire.
+
+Soient $h_0,h_1,h_2,h_3$ les colonnes de la matrice de Hadamard
+normalis\'ee
+\[
+ H_4=\frac12\begin{pmatrix}
+ 1&1&1&1\\1&1&-1&-1\\1&-1&1&-1\\1&-1&-1&1
+ \end{pmatrix}.
+\]
+Dans $\mathbb C^5$, consid\'erons les covecteurs orthonormaux
+\[
+ \xi_1=\frac{(1,1,0,0,0)}{\sqrt2},\quad
+ \xi_2=\frac{(\mathrm i,-\mathrm i,\mathrm i,-\mathrm i,\sqrt6)}{\sqrt{10}},\quad
+ \xi_3=\frac{(0,0,1,1,0)}{\sqrt2}.
+\]
+Le rectangle $R=\sum_{j=1}^3h_j\xi_j$ v\'erifie
+\[
+ RR^*=I_4-\frac14J_4,\qquad |R_{ax}|^2=\frac3{20}.
+\]
+En effet, pour les quatre premi\`eres colonnes les deux termes qui
+interviennent sont en quadrature, d'o\`u $1/8+1/40=3/20$ ; la derni\`ere
+colonne a pour module carr\'e $6/40$. Le Gram d\'ecoule de
+l'orthonormalit\'e des $\xi_j$.
+
+Son orthogonal, de dimension deux dans l'espace des covecteurs,
+poss\`ede encore une base plate. Posons
+\[
+ a_\pm=\frac{\pm\sqrt5-\mathrm i\sqrt3}{\sqrt8},\qquad
+ \eta_\pm=\frac{(a_\pm,-a_\pm,a_\mp,-a_\mp,1)}{\sqrt5}.
+\]
+Les deux $a_\pm$ sont unimodulaires. Les $\eta_\pm$ sont orthogonaux
+aux $\xi_j$ puisque $a_++a_-=-\mathrm i\sqrt{3/2}$, et ils sont
+orthogonaux entre eux puisque
+\[
+ 5\eta_+\eta_-^*=1+4\operatorname{Re}(a_+\overline{a_-})=0.
+\]
+Ainsi les trois $\xi$ et les deux $\eta$ forment une base orthonormale
+compl\`ete ; les deux derniers covecteurs sont plats. Le rectangle
+$R$ n'est pas seulement un cadre plat pour le simplexe : il admet
+deux directions compl\'ementaires plates, ce dont la construction
+spatiale a besoin.
+
+\begin{theorem}[Activation impaire de poids $1/4,3/4$]
+\label{act:quatre-cinq}
+Soit $A$ un tableau bistochastique de support sans rectangle dont
+chaque ligne et chaque colonne poss\`ede exactement les poids
+$1/4,3/4$. Pour tout tableau uniforme $B$ de degr\'e cinq, de support
+sans rectangle d\'ecomposable en \'etoiles de quatre ar\^etes,
+\[
+ A\otimes B\otimes W_5\quad\text{est unistochastique}.
+\]
+Si le support de $A$ est connexe, la d\'ecomposition en \'etoiles est
+\'egalement n\'ecessaire. Le tableau $A\otimes W_5$ seul n'est jamais
+unistochastique.
+\end{theorem}
+\begin{proof}
+Une d\'ecomposition en \'etoiles attribue \`a chaque sommet soit quatre
+ar\^etes entrantes et une sortante, soit cinq sortantes. Dans un secteur
+physique de dimension cinq correspondant \`a un centre, on r\'eserve
+les trois directions $\xi_j$ au poids $3/4$, la direction $\eta_+$
+au poids $1/4$, et la direction $\eta_-$ \`a l'ar\^ete sortante. Dans
+un secteur correspondant \`a un sommet sans ar\^ete entrante, on
+r\'eserve une base de Fourier aux cinq ar\^etes sortantes. La condition
+sur les lignes et colonnes de $A$ assure que ces directions sont
+employ\'ees exactement une fois dans la d\'ecomposition en tuiles.
+
+Pour une \`etoile horizontale, les quatre feuilles donnent quatre
+lignes plates, et la tuile, entre les quatre directions r\'eserv\'ees
+\`a son centre et ces quatre lignes, est $H_4$ : sa colonne $h_0$
+correspond au poids $1/4$, les trois autres au poids $3/4$. Le morceau
+du premier bloc vaut $h_0\eta_+$, celui du second vaut $R$ ; leurs
+modules carr\'es par coefficient sont $1/20$ et $3/20$. Apr\`es
+multiplication ext\'erieure par le vecteur plat d'une feuille, on
+obtient $1/100$ et $3/100$, exactement $A_{ij}/25$. Les \`etoiles
+verticales s'obtiennent par passage \`a l'adjoint. Toutes les tuiles
+sont unitaires entre sous-espaces orthogonaux qui couvrent les espaces
+de d\'epart et d'arriv\'ee ; leur somme est unitaire. La n\'ecessit\'e
+lorsque $A$ est connexe vient du th\'eor\`eme des \`etoiles d'incidence.
+Enfin, sans le second facteur, l'absence de rectangle force les blocs
+d'une r\'ealisation en masses \`a \^etre des isom\'etries partielles, de
+rang $5A_{ij}$. Mais $5/4$ n'est pas entier.
+\end{proof}
+
+\paragraph{Un exemple fini.}
+On peut prendre $A=(I+3P)/4$, avec $P$ le cycle d'ordre trois, et
+pour $B$ le support $l-h\in\{0,1,10,3,23\}$ dans
+$\mathbb Z/28\mathbb Z$, muni des poids $1/5$. Les vingt diff\'erences
+orient\'ees des cinq d\'ecalages sont distinctes. Les lignes congrues
+\`a z\'ero modulo quatre re\c{c}oivent les quatre premi\`eres ar\^etes ;
+chaque colonne re\c{c}oit alors exactement quatre autres ar\^etes.
+C'est la d\'ecomposition voulue. Le second facteur est connexe gr\^ace
+aux d\'ecalages z\'ero et un. L'activation de poids $1/4,3/4$ et
+l'impossibilit\'e des poids $1/3,2/3$ se rencontrent donc au m\^eme
+niveau impair cinq.
+
+\paragraph{Une famille sans borne.}
+Pour tout $t\geq1$, on peut choisir $5t$ d\'ecalages entiers dont les
+$4t$ premiers ont exactement $t$ repr\'esentants dans chacune des
+quatre classes modulo quatre. Choisir les deux premiers z\'ero et un,
+puis chaque nouveau d\'ecalage strictement sup\'erieur au double du
+pr\'ec\'edent, avec le r\'esidu requis. R\'eduire modulo un multiple
+de quatre strictement sup\'erieur au double du dernier d\'ecalage.
+Toutes les diff\'erences non nulles restent distinctes, comme dans la
+construction des \`etoiles d'incidence.
+
+Orienter vers les lignes congrues \`a z\'ero modulo quatre leurs
+$4t$ premi\`eres ar\^etes. Chaque colonne perd exactement $t$ ar\^etes
+et re\c{c}oit les $4t$ restantes ; chaque sommet a donc degr\'e entrant
+z\'ero ou $4t$. Grouper les ar\^etes entrantes en paquets de quatre.
+Pour un centre de degr\'e $4t$, associer chacun des $t$ paquets \`a
+l'une de ses $t$ ar\^etes sortantes. D\'ecomposer l'espace physique
+$\mathbb C^{5t}=\mathbb C^t\otimes\mathbb C^5$ en les $t$ copies
+de $\mathbb C^5$ port\'ees par les caract\`eres orthonormaux plats du
+Fourier d'ordre $t$. Appliquer dans chacune la construction pr\'ec\'edente.
+Chaque coefficient d'un covecteur \`a cinq coordonn\'ees est ainsi
+r\'epandu avec un facteur de module $1/\sqrt t$. Les feuilles sont
+plates, et la m\^eme v\'erification des modules donne
+\[
+ A\otimes B\otimes W_{5t}\quad\text{unistochastique}.
+\]
+Pour $t$ impair, $5t$ est impair et non divisible par quatre : le
+premier facteur seul demeure impossible. Le second facteur varie
+avec $t$. Ce n'est pas une assertion de p\'eriodicit\'e pour un couple
+fix\'e de tableaux.
+
+\subsection{La direction manquante et le caract\`ere quadratique}
+
+Les poids $1/q,(q-1)/q$ demandent une d\'ecomposition d'une m\^eme
+m\'emoire en une droite et son hyperplan. La difficult\'e est de rendre
+plats les deux op\'erateurs, et non seulement leurs projections diagonales.
+
+\begin{theorem}[Le compl\'ement quadratique]
+Soit $q$ une puissance d'un nombre premier impair. Si $q\equiv1\pmod4$,
+il existe deux isom\'etries partielles plates $L,R$ d'ordre $q$, de
+rangs un et $q-1$, dont les espaces initiaux et finaux sont deux
+paires de sous-espaces orthogonaux compl\'ementaires. Si $q\equiv3\pmod4$,
+il existe une telle paire d'ordre $2q$, de rangs deux et $2(q-1)$.
+\end{theorem}
+\begin{proof}
+Sur le corps $\mathbb F_q$, soit $\chi$ le caract\`ere quadratique,
+prolong\'e par z\'ero en z\'ero, et $Q_{xy}=\chi(x-y)$. Alors
+\[
+ Q\mathbf1=0,\quad Q^{\mathsf T}=\chi(-1)Q,\quad
+ QQ^{\mathsf T}=Q^{\mathsf T}Q=qI-J.
+\]
+La derni\`ere identit\'e vient de
+$\sum_x\chi(x)\chi(x+a)=-1$ pour $a\ne0$. En ramenant $a$ \`a un,
+il suffit de compter les solutions de $y^2=x(x+1)$ ; l'\'equation
+$(2x+1)^2-(2y)^2=1$ en poss\`ede $q-1$, car elle se ram\`ene au choix
+de deux facteurs inverses non nuls. Le nombre de solutions vaut
+\'egalement $q+\sum_x\chi(x)\chi(x+1)$. Cela donne la formule.
+
+Posons $E=I-J/q$, $a=1/\sqrt{q-1}$,
+$b=\sqrt{(q-2)/(q-1)}$. Dans le cas sym\'etrique, prenons
+\[
+ L=J/q,\qquad R=aE+\mathrm i b Q/\sqrt q.
+\]
+Sur l'hyperplan, $Q/\sqrt q$ est une involution autoadjointe, et
+$a^2+b^2=1$. Ainsi $R^*R=RR^*=E$. Les termes hors diagonale sont
+en quadrature ; les modules carr\'es valent partout
+\[
+ |R_{xy}|^2=\frac{q-1}{q^2},\qquad |L_{xy}|^2=\frac1{q^2}.
+\]
+En effet sur la diagonale le premier carr\'e vaut $a^2(q-1)^2/q^2$,
+et hors diagonale $a^2/q^2+b^2/q$ ; ces deux expressions co\"incident.
+
+Dans le cas antisym\'etrique, introduisons deux matrices d'ordre deux,
+\[
+ F=\frac1{\sqrt2}\begin{pmatrix}1&1\\1&-1\end{pmatrix},\qquad
+ S=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+Prenons cette fois
+\[
+ L=(J/q)\otimes F,\qquad
+ R=aE\otimes F+\mathrm i b(Q/\sqrt q)\otimes(SF).
+\]
+Les matrices $F,SF$ sont r\'eelles, unitaires et plates. Sur
+l'hyperplan tensoris\'e par $\mathbb C^2$, l'op\'erateur
+$(Q/\sqrt q)\otimes S$ est une involution autoadjointe : les deux
+changements de signe s'annulent. En factorisant $I\otimes F$ \`a
+droite, on retrouve donc la m\^eme somme $aI+\mathrm i bT$ avec
+$T$ autoadjoint involutif. Ainsi $RR^*=R^*R=E\otimes I_2$.
+La quadrature donne partout les carr\'es des modules
+$(q-1)/(2q^2)$ pour $R$ et $1/(2q^2)$ pour $L$. Les espaces initiaux
+et finaux de $L$ sont les compl\'ements requis.
+\end{proof}
+
+\begin{corollary}
+Soit $P$ une permutation cyclique d'ordre $n\geq3$, et
+$A_q=(I+(q-1)P)/q$. Le niveau minimal de r\'ealisation en masses de
+$A_q$ est $q$. Si $q\equiv1\pmod4$, son niveau minimal de r\'ealisation
+plate est aussi $q$. Si $q\equiv3\pmod4$, ce dernier est $q$ ou $2q$.
+Pour $q=3$, il est exactement six.
+\end{corollary}
+\begin{proof}
+Le support du cycle biparti ne contient pas de rectangle. Les blocs
+de toute r\'ealisation en masses sont donc des isom\'etries partielles,
+par commutation des projections de secteurs (le m\^eme argument
+que pour les tuiles crois\'ees). Le rang du bloc de poids $1/q$
+est $k/q$, d'o\`u $q\mid k$. Des projections compl\'ementaires de rangs
+un et $q-1$ donnent une r\'ealisation en masses \`a $q$.
+Pour les modules individuels, soit $L,R$ la paire du th\'eor\`eme.
+L'op\'erateur
+\[
+ U=I_n\otimes L+P\otimes R
+\]
+est unitaire, puisque les espaces initiaux et finaux de $L,R$ sont
+orthogonaux et compl\'ementaires. Les deux termes ont des supports
+spatiaux disjoints et les modules prescrits : $|U|^{\circ2}=A_q\otimes W_k$
+avec $k=q$ ou $2q$ selon la construction. (La notation $|U|^{\circ2}$
+d\'esigne les modules carr\'es coefficient par coefficient.) Lorsque
+$q=3$, le bloc de poids $2/3$ \`a $k=3$ serait une isom\'etrie partielle
+plate de rang deux et de taille $3\times3$, exclue par le lemme des
+plans plats. Il ne reste que six comme premier niveau possible.
+\end{proof}
+
+On peut remplacer $I_n,P$ par n'importe quelles deux permutations
+\`a supports disjoints ; la construction subsiste, et la minoration
+reste valable si leur union est sans rectangle. Pour les corps de
+cardinal $q\equiv3\pmod4$ avec $q>3$, nous ne d\'ecidons pas ici
+l'existence au niveau $q$ par des phases arbitraires : le doublement
+est une construction, non une obstruction g\'en\'erale.
+
+\section{Le prix arithmétique d'une phase}
+
+Une phase de module un n'est pas nécessairement une racine de l'unité.
+La différence pourrait sembler négligeable : les racines de l'unité sont
+denses sur le cercle. Mais l'orthogonalité est une égalité, non une
+approximation. Cette distinction peut coûter une dimension arbitrairement
+grande.
+
+Appelons \emph{cyclotomique} une réalisation plate dont chaque coefficient
+non nul, divisé par son module, est une racine de l'unité. Nous écrivons
+$k_{\mathrm{pl}}(A)$ et $k_{\mathrm{cyc}}(A)$ pour les plus petites
+mémoires positives des réalisations plates et cyclotomiques de $A$.
+Ici $W_k=J_k/k$ et une réalisation plate est un unitaire de modules carrés
+$A\otimes W_k$.
+
+\begin{lemma}[L'entier caché dans le cadre]
+\label{act:entier-cadre}
+Soit $R\in M_{d,s}(\mathbb C)$ une isométrie partielle plate de rang
+$r>0$. Si ses phases sont des entiers algébriques, alors
+\[
+                         r\mid ds.
+\]
+Si cette divisibilité échoue, aucune multiplication des lignes et des
+colonnes par des phases ne rend toutes ses phases entières algébriques.
+Plus précisément, au moins l'un des rapports de phases
+$z_{ax}z_{11}\overline{z_{a1}z_{1x}}$ n'est pas un entier algébrique,
+où $Z=(z_{ax})=\sqrt{ds/r}\,R$.
+\end{lemma}
+\begin{proof}
+La norme de Hilbert--Schmidt au carré de $R$ vaut $r$, donc $Z$ a
+ses coefficients de module un. Si tous sont entiers algébriques,
+les coefficients de $ZZ^*$ le sont également. Sa valeur propre
+non nulle $ds/r$ est un entier algébrique (la transitivité de
+l'intégralité s'applique au polynôme caractéristique). Or elle est
+rationnelle ; elle est donc entière. Les changements de phase des
+lignes et des colonnes préservent toutes les hypothèses métriques.
+En ramenant à un la première ligne et la première colonne de $Z$,
+les coefficients restants sont exactement les rapports annoncés.
+\end{proof}
+
+\begin{theorem}[Le dénominateur et le numérateur]
+\label{act:prix-phases}
+Soit $A$ un tableau bistochastique rationnel de plus petit dénominateur
+commun $D$. Écrivons $m_{ij}=DA_{ij}$, et
+\[
+ M=\operatorname{ppcm}_{m_{ij}>0}m_{ij}.
+\]
+Il existe une réalisation cyclotomique de $A$ au niveau $DM$.
+Si, de plus, son support est sans rectangle, toute mémoire cyclotomique
+$k$ est divisible par $D$ et par chaque numérateur réduit de $A$.
+En particulier, lorsque chaque $m_{ij}>0$ est premier à $D$,
+\[
+                         k_{\mathrm{cyc}}(A)=DM.
+\]
+\end{theorem}
+\begin{proof}
+Pour la nécessité, notons $E_i$ les projections de sortie, et $F_j$
+les projections d'entrée transportées par l'unitaire. Dans
+$\sum_j E_iF_jE_{i'}=0$, pour $i\ne i'$, au plus un terme peut être
+non nul : deux termes possibles formeraient un rectangle dans le support.
+Ainsi chaque $F_j$ commute avec chaque $E_i$. Les blocs sont donc des
+isométries partielles, et le rang du bloc de poids $a/b$ en écriture
+réduite vaut $ka/b$. Il faut $b\mid k$. Le lemme donne également
+\[
+                  \frac{k^2}{ka/b}=\frac{kb}{a}\in\mathbb Z,
+\]
+d'où $a\mid k$. Cela prouve toutes les divisibilités annoncées.
+
+Pour construire l'unitaire, prenons une mémoire
+$\mathbb C^D\otimes\mathbb C^t$, avec $t=M$. Désignons par $f_u$
+les caractères orthonormaux du groupe cyclique d'ordre $D$. Dans
+chaque secteur de sortie $i$, partageons leurs $D$ indices en ensembles
+$I_{ij}$ de cardinaux $m_{ij}$. Dans chaque secteur d'entrée $j$,
+partageons de même les indices en ensembles $J_{ij}$ de mêmes cardinaux.
+Ces partages existent par la double stochasticité.
+
+Pour un bloc non nul, posons $m=m_{ij}$ et $t=mn$. Énumérons ses deux
+ensembles par $u_0,\ldots,u_{m-1}$ et $v_0,\ldots,v_{m-1}$.
+Sur le second facteur, identifié à $\mathbb C^m\otimes\mathbb C^n$,
+soient $P_m$ la translation cyclique et $F_n$ le Fourier normalisé.
+Définissons
+\[
+ L_{ij}=\sum_{c=0}^{m-1}
+       (f_{u_c}f_{v_c}^*)\otimes(P_m^c\otimes F_n).
+\]
+Chaque terme est une isométrie entre les directions de Fourier
+correspondantes, tensorisées par la seconde mémoire. Ces directions
+sont distinctes pour les différents termes et forment les partitions
+précédentes. L'opérateur de blocs $L_{ij}$ est donc unitaire.
+
+Mais, à présent, fixons une coordonnée physique de départ et une
+coordonnée physique d'arrivée. Les supports des $m$ matrices
+$P_m^c\otimes F_n$ partagent toutes les paires de coordonnées du
+second facteur. Il y a exactement un terme dans la somme donnant ce
+coefficient. Son module carré est
+\[
+                    \frac{1}{D^2n}=\frac{m}{D^2t}
+                    =\frac{A_{ij}}{Dt}.
+\]
+Sa phase est un produit de caractères, donc une racine de l'unité.
+Le résultat suit. Lorsque les $m_{ij}$ sont premiers à $D$, leur
+ppcm $M$ est premier à $D$ et la minoration impose $DM\mid k$.
+\end{proof}
+
+\begin{corollary}[Deux mémoires qui s'éloignent]
+Soit $q\equiv1\pmod4$ une puissance d'un nombre premier impair et $P$
+une permutation cyclique de longueur au moins trois. Pour
+\[
+                    A_q=\frac{I+(q-1)P}{q},
+\]
+on a
+\[
+           k_{\mathrm{pl}}(A_q)=q,\qquad
+           k_{\mathrm{cyc}}(A_q)=q(q-1).
+\]
+\end{corollary}
+\begin{proof}
+Le complément quadratique construit précédemment donne la mémoire
+plate $q$ ; l'intégralité des rangs impose $q\mid k$. Le théorème
+précédent s'applique avec $D=q$ et $M=q-1$, qui sont premiers entre eux.
+\end{proof}
+
+Les deux mémoires diffèrent d'un facteur $q-1$. Ainsi aucune famille
+finie de phases, ni même l'ensemble de toutes les racines de l'unité,
+ne peut se substituer aux phases complexes arbitraires sans un coût
+en dimension qui n'est pas borné multiplicativement. Dans le bloc
+de poids $(q-1)/q$ à mémoire $q$, une phase relative intrinsèque n'est
+même pas un entier algébrique : $q-1$ ne divise pas $q^2$.
+La distinction subsiste donc après toutes les normalisations usuelles
+par des phases de lignes et de colonnes. Pour $q\equiv3\pmod4$, la
+construction quadratique doublée donne encore
+$k_{\mathrm{pl}}(A_q)\le2q$ et le même minimum cyclotomique $q(q-1)$.
+
+\paragraph{Une phase relative explicite.}
+Au niveau $q$ du complément quadratique symétrique, après division par
+le module commun, la diagonale vaut un et les phases hors diagonale sont
+\[
+ z_{xy}=\frac{-1+\mathrm i\chi(x-y)\sqrt{q(q-2)}}{q-1}.
+\]
+Pour $x\ne y$, la symétrie donne le rapport invariant
+$z_{xx}z_{yy}\overline{z_{xy}z_{yx}}=\overline{z_{xy}}^{\,2}$.
+Il appartient à un corps quadratique imaginaire et sa trace vaut
+\[
+                         -2+\frac{4}{(q-1)^2}.
+\]
+Pour $q\ge5$ cette trace n'est pas entière : on voit dans la matrice
+elle-même l'entier algébrique qui manque, sans choisir de jauge.
+
+\subsection{L'entier dans les étoiles}
+
+La même arithmétique peut se cacher dans un produit dont tous les
+petits blocs physiques ont rang un. Elle devient visible lorsqu'on
+réunit les feuilles d'un centre.
+
+\begin{proposition}[L'obstruction remonte des feuilles]
+\label{act:entier-etoiles}
+Soient $A,B$ deux tableaux bistochastiques de supports sans rectangle,
+celui de $A$ étant connexe, et $B$ uniforme de degré $s$.
+Si $A\otimes B\otimes W_s$ possède une réalisation cyclotomique,
+chaque numérateur réduit des poids de $A$ divise $s$.
+La même nécessité vaut si toutes les phases sont des entiers algébriques.
+\end{proposition}
+\begin{proof}
+Le théorème des étoiles d'incidence impose, au niveau $s$, une
+orientation horizontale ou verticale de chaque arête du second support.
+Considérons un centre horizontal de degré entrant $d>0$. Pour toute
+ligne $i$ de $A$, sa tuile donne un unitaire entre les sous-espaces
+réservés aux différentes entrées $j$ et les $d$ droites de sortie.
+Le morceau d'un poids $a/b>0$ est une isométrie partielle de taille
+$d\times s$ et de rang $da/b$.
+
+Il faut justifier que ses phases héritent de celles de la matrice
+physique. Les petits blocs sont de rang un et plats. Choisissons chaque
+droite de sortie par un vecteur unitaire dont la première coordonnée
+vaut $1/\sqrt{s}$. Le morceau de la tuile, en conservant les coordonnées
+physiques d'entrée, s'obtient alors en prenant la première coordonnée
+de sortie de chaque bloc et en multipliant par $\sqrt{s}$. Il est plat
+et ses phases sont exactement des phases physiques. Le lemme
+\ref{act:entier-cadre} donne
+\[
+                     \frac{ds}{da/b}=\frac{sb}{a}\in\mathbb Z.
+\]
+Donc $a\mid s$. S'il n'existe que des centres verticaux, on applique
+le même raisonnement à l'adjoint, en parcourant les colonnes de $A$.
+Il existe nécessairement un centre non vide. Cela traite tous les poids.
+\end{proof}
+
+\paragraph{Un contraste à cinq dimensions.}
+Dans l'activation de poids $1/4,3/4$ construite à la mémoire cinq,
+les phases non cyclotomiques ne constituent donc pas une imperfection
+de notre choix de covecteurs. Aucune réalisation cyclotomique ne peut
+exister à cette dimension, pour aucun second support uniforme de
+degré cinq sans rectangle. Pourtant l'activation complexe existe
+avec les étoiles à quatre branches. Même des changements arbitraires
+de phases des lignes et des colonnes de l'unitaire spatial ne peuvent
+contourner cette obstruction.
+
+\subsection{Une parabole pour les caractères}
+
+L'hypothèse d'emboîtement des numérateurs, dans la construction du
+Fourier divisé, n'est pas une nécessité de la géométrie. On peut en
+séparer les familles de tailles différentes, à condition de laisser
+quelques directions libres autour de chaque centre.
+
+\begin{lemma}[La place des classes]
+\label{act:classes-separees}
+Soit $s$ multiple de $M$ et soient $m_1,\ldots,m_e$ des diviseurs de $M$
+strictement supérieurs à un. Notons $p$ le nombre de tailles distinctes.
+Si $\sum_a m_a\le s-pM$, le groupe cyclique d'ordre $s$ peut être
+partagé en classes de sous-groupes de tailles $m_a$ et en singletons.
+Plus généralement il suffit que
+\[
+             \sum_m \left\lceil\frac{n_m m}{M}\right\rceil
+                     \le\frac{s}{M},
+\]
+où $n_m$ est le nombre d'occurrences de $m$ et la somme porte sur les
+tailles strictement supérieures à un.
+\end{lemma}
+\begin{proof}
+Partageons le groupe en ses classes du sous-groupe d'ordre $M$.
+Réservons à chaque taille $m$ exactement $\lceil n_m m/M\rceil$ de
+ces classes. À l'intérieur, les classes du sous-groupe d'ordre $m$
+peuvent être choisies disjointes, car $m\mid M$. Remplissons les places
+restantes par des singletons. La première hypothèse entraîne la seconde
+par $\lceil x\rceil\le x+1$.
+\end{proof}
+
+Chaque classe $c+H_m$ de caractères fournit un espace de dimension $m$
+muni d'une base à supports physiques disjoints :
+\[
+ u_b(x)=\sqrt{m/s}\,e^{2\pi\mathrm icx/s}
+                     \mathbf1_{x\equiv b\pmod m},\qquad 0\le b<m.
+\]
+Des classes disjointes donnent des espaces orthogonaux. Cette remarque
+permet de reprendre le Fourier divisé sans imposer aux tailles de
+former une chaîne.
+
+\begin{theorem}[Activation par une parabole]
+\label{act:parabole-caracteres}
+Soit $A$ un tableau bistochastique rationnel de plus petit dénominateur
+commun $D\ge2$, de support sans rectangle. Posons
+$M=\operatorname{ppcm}_{A_{ij}>0}(DA_{ij})$.
+Pour tout multiple $s$ de $M$ suffisamment grand, il existe un tableau
+uniforme $B$ de degré $s$, de support connexe sans rectangle, tel que
+$A\otimes B\otimes W_s$ possède une réalisation cyclotomique.
+Si $D\nmid M$, il existe donc une infinité de tels niveaux $s$ auxquels
+$A$ seul ne possède même pas de réalisation en masses.
+\end{theorem}
+\begin{proof}
+Notons $p$ le nombre de numérateurs $DA_{ij}$ distincts strictement
+supérieurs à un. Choisissons un entier $t\ge pM$ tel que
+\[
+                 t\equiv s\pmod D,\qquad Dt\le s-pM.
+\]
+Pour $s$ assez grand, on peut prendre $t$ dans l'intervalle
+$[pM,pM+D-1]$. Choisissons un nombre premier impair $l>\max(s,D)$
+et le groupe
+\[
+                     G=\mathbb Z/D\mathbb Z\times\mathbb F_l^2.
+\]
+Le support du second tableau sera donné par les $s$ translations
+\[
+                  g_a=(a\bmod D,a,a^2),\qquad 0\le a<s.
+\]
+Une ligne $h\in G$ est incidente à la colonne $h+g_a$ pour chaque $a$.
+Les différences non nulles $g_a-g_b$ sont toutes distinctes : dans
+$\mathbb F_l$, les quantités $a-b$ et $a^2-b^2$ déterminent $a-b$ et
+$a+b$, donc $a,b$. C'est la propriété classique de Sidon de la
+parabole. Elle interdit les rectangles. Les translations engendrent
+$G$ lorsque $s\ge3$ : $g_0=0$, $l g_1$ engendre le premier facteur,
+et les projections $(1,1),(2,4)$ de $g_1,g_2$ engendrent les deux
+directions du second. Le support biparti est donc connexe. Donnons
+à chaque arête le poids $1/s$.
+
+Orientons vers leur ligne les arêtes dont la ligne a première
+coordonnée nulle et dont $a<Dt$ ; toutes les autres sont orientées
+vers leur colonne. Une ligne reçoit ainsi $Dt$ ou zéro arêtes.
+Une colonne voit exactement $t$ arêtes attribuées à des lignes :
+parmi les $Dt$ premiers indices, il existe $t$ indices de chaque
+classe modulo $D$. Elle reçoit donc $s-t$ arêtes. Ces degrés entrants
+sont tous multiples de $D$, et chaque sommet possède au moins $pM$
+arêtes sortantes. Partageons les arêtes entrantes en étoiles à $D$
+branches.
+
+Dans un secteur physique, chacune des étoiles centrées en ce secteur
+réserve des sous-espaces de dimensions $DA_{ij}$, pour une ligne ou
+une colonne appropriée de $A$. Leur somme vaut $D$ par étoile. Chaque
+arête sortante demande une seule direction. Il reste donc assez de
+place pour le lemme \ref{act:classes-separees}, puisque les dimensions
+strictement supérieures à un totalisent au plus $s-pM$. Les classes de
+caractères fournissent les sous-espaces et les bases à supports disjoints.
+
+Sur chaque étoile, employons le Fourier normalisé d'ordre $D$ pour
+relier les $D$ directions de son centre aux $D$ directions de ses
+feuilles, ou son adjoint pour l'autre orientation. Ces tuiles ont des
+espaces initiaux et finaux orthogonaux qui couvrent tous les secteurs.
+Leur somme est donc unitaire. Dans un bloc physique de poids
+$A_{ij}=m/D$, une seule des $m$ directions du centre contribue à
+chaque coefficient physique ; la direction de la feuille est plate.
+Le carré du module est par conséquent
+\[
+                   \frac{1}{s}\frac{1}{D}\frac{m}{s}
+                   =\frac{A_{ij}}{s^2}.
+\]
+Toutes les phases employées sont des produits de caractères.
+Enfin, $D\nmid s$ exclut une réalisation en masses de $A$ seul par
+l'intégralité des rangs des blocs. Si $D\nmid M$, une infinité de
+multiples de $M$ ne sont pas divisibles par $D$.
+\end{proof}
+
+\paragraph{Deux et trois dans douze.}
+Voici un cas qui échappe à l'emboîtement des numérateurs. Prenons
+\[
+                 A=\frac{2I+3P}{5},
+\]
+où $P$ est un cycle d'ordre au moins trois. Au niveau $s=12$, la
+construction est possible avec $t=2$, $D=5$ et $l=13$. Le support
+secondaire vit sur $\mathbb Z/5\mathbb Z\times\mathbb F_{13}^2$.
+Les centres non vides reçoivent dix arêtes et en émettent deux. Dans
+chaque secteur de centre, les tailles à réserver sont
+\[
+                           3,3,2,2,1,1.
+\]
+Dans $\mathbb Z/12\mathbb Z$, prenons les deux classes du sous-groupe
+d'ordre six. La première se partage en deux classes d'ordre trois,
+la seconde en trois classes d'ordre deux ; on divise l'une de ces
+classes d'ordre deux en deux singletons. Les deux tailles incompatibles
+cohabitent ainsi sans se rencontrer. Le même Fourier sur chaque
+étoile termine la construction.
+
+Il existe donc une réalisation cyclotomique de $A\otimes B\otimes W_{12}$,
+mais aucune réalisation en masses de $A$ à mémoire douze, puisque cinq
+ne divise pas douze. La proposition \ref{act:entier-etoiles} impose que
+tout niveau minimal cyclotomique de cette forme soit divisible par six.
+Le niveau six n'est pas décidé ici ; la réalisation à douze est
+explicite. La minoration et le théorème \ref{act:prix-phases} montrent
+par ailleurs que $A$ seul possède une mémoire cyclotomique minimale
+égale à trente.
+
+\subsection{L'holonomie arithmétique}
+
+Le numérateur d'une probabilité peut demeurer visible dans un produit
+qui ne possède plus lui-même la propriété d'absence de rectangles.
+Ce n'est pas la petitesse des blocs qui importe, mais l'existence de
+certaines compressions qui restent des isométries partielles.
+
+\begin{lemma}[Une arithmétique des compressions]
+\label{act:holonomie-comp}
+Soient $A_1,\ldots,A_n$ des tableaux bistochastiques rationnels,
+de tailles $N_1,\ldots,N_n$ et de dénominateurs minimaux
+$D_1,\ldots,D_n$. Supposons que le support du facteur $A_t$ soit
+sans rectangle et que l'un de ses poids soit $a/b>0$ en écriture
+irréductible. Toute réalisation plate de
+$A_1\otimes\cdots\otimes A_n\otimes W_k$ satisfait
+\[
+ b\mid k\prod_{u\ne t}N_u.
+\]
+Si ses phases sont des entiers algébriques, elle satisfait de plus
+\[
+ a\mid k\prod_{u\ne t}D_u.
+\]
+Aucune hypothèse d'absence de rectangles n'est faite sur les autres
+facteurs.
+\end{lemma}
+\begin{proof}
+Transportons les projections d'entrée par l'unitaire. Pour les secteurs
+obtenus en ne retenant que l'indice du facteur $t$, notons ces projections
+$F_j$ et les projections de sortie $E_i$. Les recouvrements sont nuls
+hors du support de $A_t$. Pour $i\ne i'$, au plus un terme dans
+$\sum_j E_i F_j E_{i'}=0$ peut être non nul : deux termes possibles
+formeraient un rectangle. Ainsi $E_i$ et $F_j$ commutent.
+Le bloc grossier $L$ associé à l'arête considérée est donc une isométrie
+partielle. La somme des carrés de ses modules est
+$k(a/b)\prod_{u\ne t}N_u$, qui est son rang : d'où la première
+assertion.
+
+Posons $D=\prod_u D_u$ et $m=D_ta/b$. Tout coefficient non nul de
+$Z=\sqrt{Dk/m}\,L$ est de la forme
+\[
+                  z\sqrt{\prod_{u\ne t}m_u},
+\qquad m_u=D_u(A_u)_{i_uj_u}\in\mathbb N,
+\quad |z|=1.
+\]
+Il est donc entier algébrique si $z$ l'est. La seule valeur propre
+non nulle de $ZZ^*$ est $Dk/m=(bk/a)\prod_{u\ne t}D_u$. Elle est
+entière algébrique et rationnelle, donc entière. Comme $(a,b)=1$,
+la seconde divisibilité suit.
+\end{proof}
+
+Le premier membre de ces deux conditions dépend de la taille des
+espaces ; le second, des dénominateurs des lois. Il n'est pas possible
+de substituer librement l'un à l'autre. En particulier, pour un
+numérateur premier à $D_t$, sa puissance dans le poids ne disparaît
+pas lorsqu'on multiplie le tableau par lui-même. Si
+$A_q=(I+(q-1)P)/q$ comme précédemment, toute réalisation cyclotomique
+de $A_q^{\otimes n}$ exige $(q-1)\mid k$, indépendamment de $n$.
+Si la longueur du cycle $P$ est première à $q$, il faut même
+$q(q-1)\mid k$. Cette minoration n'affirme pas que ce niveau soit
+réalisable pour toute puissance.
+
+\paragraph{La phase autour d'un cycle.}
+Sur le graphe biparti des coefficients non nuls d'une matrice, notons
+$z_{xy}$ les phases. À un cycle orienté alterné associons le produit
+\[
+       \prod_{j=1}^{r}z_{x_jy_j}\,\overline{z_{x_{j+1}y_j}},
+       \qquad x_{r+1}=x_1.
+\]
+Il est inchangé par toute multiplication des lignes et des colonnes
+par des phases. Dans chaque composante connexe, choisissons un arbre
+couvrant. Un choix de phases aux sommets ramène tous les coefficients
+de l'arbre à un ; les phases des autres arêtes sont alors les produits
+associés aux cycles fondamentaux, ou leurs inverses. Par conséquent,
+si la seconde divisibilité du lemme échoue, il existe, dans le bloc
+grossier lui-même, un cycle dont le produit de phases n'est pas un
+entier algébrique. L'obstruction est une holonomie du support, non
+un accident du choix de bases diagonales. Lorsque le bloc grossier
+est plein, les cycles fondamentaux peuvent être choisis de longueur
+quatre, en prenant pour arbre la première ligne et la première colonne.
+
+\subsection{Une mémoire qui ne grandit pas}
+
+\begin{lemma}[Transport d'une direction de Fourier]
+\label{act:transport-fourier}
+Soit $A\otimes W_k$ unistochastique. Si $B$ est uniforme de degré
+$s$ et si $s\mid k$, alors $A\otimes B\otimes W_k$ est unistochastique.
+Si la première réalisation est cyclotomique, la seconde l'est aussi.
+\end{lemma}
+\begin{proof}
+Écrivons $k=st$ et identifions la mémoire à
+$\mathbb C^s\otimes\mathbb C^t$. Pour chaque colonne $l$ du support de
+$B$, numérotons ses $s$ voisins $h$ par $d_l(h)$ ; pour chaque ligne
+$h$, numérotons ses $s$ voisins $l$ par $c_h(l)$. Appliquons d'abord
+le Fourier normalisé $F_s$ au premier facteur de la mémoire.
+La permutation
+\[
+ (j,l,d_l(h),y)\longmapsto(j,h,c_h(l),y)
+\]
+transporte chaque direction vers le secteur correspondant. Enfin,
+à $h$ fixé, appliquons l'unitaire $U$ réalisant $A\otimes W_k$.
+Le coefficient résultant est, sur une arête de $B$,
+\[
+ U_{(i,x),(j,(c_h(l),y))}
+             (F_s)_{d_l(h),b}.
+\]
+Hors du support de $B$, il est nul. Son module carré vaut
+$A_{ij}/(ks)$ ; aucune somme de phases n'intervient. Les trois
+opérations sont unitaires, et le Fourier ne fait intervenir que des
+racines de l'unité dans ses phases.
+\end{proof}
+
+\begin{theorem}[Persistance du prix des phases]
+\label{act:persistance-prix}
+Soit $A$ un tableau rationnel sans rectangle, de dénominateur
+minimal $D$, tel que tous ses numérateurs $m_{ij}=DA_{ij}>0$ soient
+premiers à $D$. Soit $M$ leur ppcm. Soient $B_1,\ldots,B_n$ des
+tableaux uniformes de degrés $s_u$ divisant $D$, dont les tailles
+$N_u$ sont premières à $D$. Alors, en écrivant
+$A'=A\otimes B_1\otimes\cdots\otimes B_n$,
+\[
+                        k_{\mathrm{cyc}}(A')=DM.
+\]
+Si $A$ possède une réalisation plate à mémoire $D$, alors
+$k_{\mathrm{pl}}(A')=D$.
+\end{theorem}
+\begin{proof}
+Le lemme \ref{act:holonomie-comp} appliqué au premier facteur impose
+$D\mid k$ : les dénominateurs réduits de tous ses poids sont $D$,
+et les autres tailles sont premières à $D$. Comme chaque $m_{ij}$
+est premier à $D$, et chaque $s_u$ divise $D$, le même lemme impose
+$m_{ij}\mid k$ dans une réalisation cyclotomique. D'où $DM\mid k$.
+Le théorème~\ref{act:prix-phases} donne une
+réalisation cyclotomique de $A$ à mémoire $DM$. Le transport de Fourier
+permet d'adjoindre successivement chacun des $B_u$ sans augmenter
+cette mémoire. Le même transport à mémoire $D$ établit la dernière
+assertion lorsqu'une telle réalisation de $A$ est donnée.
+\end{proof}
+
+En particulier, pour les cardinaux $q\equiv1\pmod4$ d'un corps fini
+impair, le complément quadratique donne
+\[
+             k_{\mathrm{pl}}(A_q')=q,
+             \qquad k_{\mathrm{cyc}}(A_q')=q(q-1).
+\]
+Le nombre de facteurs uniformes de degré $q$ est arbitraire.
+On peut même exiger que leurs supports soient sans rectangle : sur
+$\mathbb F_p^2$, avec $p>q$ premier, prendre les translations par
+$q$ points distincts de la parabole $(a,a^2)$. Leurs différences
+orientées non nulles sont distinctes, puisque la différence et
+la différence des carrés déterminent les deux arguments. La taille
+$p^2$ est première à $q$ et le degré est $q$.
+
+Ainsi, on peut agrandir l'espace des états indéfiniment, à l'aide de
+nouvelles géométries d'incidence, sans réduire l'écart des deux mémoires.
+
+\subsection{Un alphabet fini ne suffit pas}
+
+La restriction aux racines de l'unité a fait apparaître un prix
+arithmétique. On pourrait croire que la difficulté disparaît en
+adjoignant à ces phases quelques nombres complexes mieux choisis.
+En fait, même un alphabet fini de phases arbitraires ne peut
+remplacer les phases libres à coût de mémoire borné.
+
+\begin{lemma}[Les premiers inversibles]
+\label{act:premiers-inversibles}
+Soit $R$ un sous-anneau unitaire de $\mathbb C$, de type fini sur
+$\mathbb Z$. Il n'existe qu'un nombre fini de nombres premiers
+inversibles dans $R$. Si un rationnel $a/b$ en écriture irréductible
+est entier sur $R$, tout premier divisant $b$ est inversible dans $R$.
+\end{lemma}
+\begin{proof}
+Choisissons parmi les générateurs une base de transcendance
+$t_1,\ldots,t_d$ sur $\mathbb Q$. Chacun des autres générateurs
+satisfait une équation algébrique à coefficients dans
+$\mathbb Z[t_1,\ldots,t_d]$, de coefficient dominant non nul.
+Soit $f$ le produit de ces coefficients dominants (ou $1$ s'il
+n'y en a aucun). L'anneau $R[1/f]$ est entier sur
+\[
+                  B=\mathbb Z[t_1,\ldots,t_d,1/f].
+\]
+Sauf pour les premiers divisant tous les coefficients de $f$, le
+quotient $B/pB$ est non nul. Le théorème de montée des idéaux premiers
+pour une extension entière donne alors $pR[1/f]\ne R[1/f]$.
+A fortiori $p$ n'est pas inversible dans $R$. Il n'y a qu'un nombre
+fini de premiers exceptionnels.
+
+Enfin, si $a/b$ est entier sur $R$, une identité de Bézout montre que
+$1/b$ l'est aussi. Multiplions une équation unitaire satisfaite par
+$1/b$ par $b^{n-1}$, où $n$ est son degré : on lit directement
+$1/b\in R$. Tout premier divisant $b$ est alors inversible dans $R$.
+\end{proof}
+
+Fixons désormais un ensemble fini $\Omega$ de nombres complexes de
+module un. Appelons $S_\Omega$ l'ensemble fini des premiers inversibles
+dans $\mathbb Z[\Omega,\overline\Omega]$. Dans le lemme des compressions,
+si les phases sont dans $\Omega$, les coefficients de $Z$ et de $Z^*$
+sont entiers sur cet anneau, car les racines carrées d'entiers le sont.
+Sa valeur propre rationnelle non nulle est donc entière sur cet anneau.
+Le lemme précédent impose, pour tout premier $p\notin S_\Omega$,
+\[
+              v_p(a)\le v_p(k)+\sum_{u\ne t}v_p(D_u).
+\]
+La même conclusion vaut si les phases deviennent des éléments de
+$\Omega$ après un changement de phases des lignes et colonnes. Elle
+vaut même si tous les produits de phases des cycles fondamentaux du
+bloc grossier appartiennent à l'anneau $\mathbb Z[\Omega,\overline\Omega]$ :
+la normalisation par un arbre couvrant ramène au cas précédent,
+en utilisant l'anneau au lieu de l'alphabet. La conjugaison préserve
+cet anneau.
+
+\begin{theorem}[Le coût de tout alphabet fixé]
+\label{act:alphabet-fixe}
+Pour tout alphabet fini $\Omega$ de phases, il existe des tableaux
+rationnels sans rectangle dont la mémoire plate minimale est finie,
+mais pour lesquels le rapport de la mémoire minimale à phases dans
+$\Omega$ à la mémoire plate minimale est arbitrairement grand.
+La conclusion subsiste si l'on autorise des changements de phases
+aux lignes et colonnes. Elle subsiste après les extensions uniformes
+de degrés divisant le dénominateur et de tailles premières à celui-ci
+construites dans le théorème \ref{act:persistance-prix}.
+\end{theorem}
+\begin{proof}
+Choisissons un premier $p\notin S_\Omega$, distinct de $5$. Pour tout
+$h\ge1$, prenons $q=5^{\varphi(p^h)}$, où $\varphi$ est l'indicatrice
+d'Euler. Alors $q\equiv1\pmod4$ et $p^h\mid q-1$. Prenons pour
+$P$ un cycle de longueur trois. Le tableau $A_q=(I+(q-1)P)/q$ a
+mémoire plate minimale $q$, par le complément quadratique. L'intégralité
+du rang grossier impose $q\mid k$ dans toutes les extensions indiquées.
+Le coefficient $(q-1)/q$, et l'inégalité précédente, imposent aussi
+$p^h\mid k$, puisque les autres dénominateurs divisent $q$. Les deux
+entiers sont premiers entre eux. Toute réalisation avec cet alphabet,
+même à changement de phases près, requiert donc
+\[
+                             k\ge p^h q.
+\]
+Si aucune réalisation n'existe, sa mémoire minimale est par convention
+infinie. Puisque $h$ est arbitraire, le rapport est non borné.
+\end{proof}
+
+La finitude de l'alphabet et l'intégralité algébrique de ses éléments
+sont deux hypothèses distinctes. Le premier résultat du prix des phases
+s'appliquait à l'ensemble infini des racines de l'unité ; celui-ci
+s'applique aussi aux alphabets finis qui contiennent des phases
+transcendantes. L'arithmétique ne porte plus sur la nature de chacune
+des phases, mais sur l'anneau qu'elles engendrent. Un nombre fini
+de générateurs ne donne accès qu'à un nombre fini de premiers inversés.
+
+\begin{corollary}[Même en laissant tous les caractères]
+Le théorème reste vrai si l'on autorise, en plus de $\Omega$, toutes
+les racines de l'unité, ainsi que leurs produits arbitraires et leurs
+inverses. Dans ce cas, on peut choisir les exemples de sorte que la
+mémoire minimale sous cette restriction soit toujours finie.
+\end{corollary}
+\begin{proof}
+Soit $R=\mathbb Z[\Omega,\overline\Omega]$ et soit $R'$ l'anneau
+obtenu en lui adjoignant toutes les racines de l'unité. L'extension
+$R\subseteq R'$ est entière : tout élément est contenu dans une
+extension entière obtenue par un nombre fini d'adjonctions. Les
+inverses des phases de $\Omega$ sont déjà leurs conjuguées dans $R$,
+et les inverses des racines de l'unité sont encore des racines de
+l'unité. Tous les produits de phases autorisés appartiennent donc
+à $R'$. Le calcul de la valeur propre donne un rationnel entier sur
+$R'$, donc entier sur $R$ par transitivité. L'obstruction aux premiers
+hors de $S_\Omega$ reste inchangée.
+
+Pour les exemples $A_q$ du théorème, la construction cyclotomique
+du dénominateur et du numérateur fournit une réalisation admise
+à mémoire $q(q-1)$. Il en est de même après les extensions uniformes.
+Si $k_\Omega'$ désigne le minimum pour l'alphabet ainsi élargi, on a
+pour $q=5^{\varphi(p^h)}$
+\[
+                     p^h q\le k_\Omega'\le q(q-1).
+\]
+Le rapport à la mémoire libre $q$ est donc fini pour chaque exemple,
+mais non borné sur la famille.
+\end{proof}
+
+Autrement dit, même si l'on conserve tous les caractères des groupes
+finis, un nombre fini de phases exceptionnelles ne suffit pas à
+retrouver le coût des phases complexes libres.
+
+\subsection{La multiplication des obstructions}
+
+Un facteur uniforme peut se joindre au premier sans agrandir sa
+m\'emoire. Il en va autrement lorsqu'une transition de grand poids
+se reproduit dans plusieurs facteurs. Une direction peut alors
+\'echapper simultan\'ement \`a toutes les transitions rares.
+
+\begin{lemma}[Les directions rares]
+Soient $A_t$ des tableaux bistochastiques sans rectangle, de tailles
+$N_t$, $1\le t\le n$. Dans chacun, choisissons une permutation
+$P_t$ dont toutes les ar\^etes portent le m\^eme poids $c_t>0$.
+Supposons que, dans chaque colonne du facteur $t$, il y ait au plus
+$d_t$ coefficients positifs, et au plus $e_t$ en dehors de cette
+permutation. Si
+\[
+       \sum_t e_t(1-c_t)\prod_{u\ne t}d_u<1,
+\]
+alors dans toute r\'ealisation en masses du produit, il existe un
+bloc associ\'e aux permutations choisies simultan\'ement qui poss\`ede
+une valeur singuli\`ere \`egale \`a un.
+\end{lemma}
+\begin{proof}
+Soit $U$ l'unitaire et $D_0=k\prod_tN_t$ sa dimension. Pour un facteur
+$t$, retenons seulement les indices de ce facteur dans les deux
+d\'ecompositions de l'espace. Les projections de sortie $E_i^t$
+et les projections d'entr\'ee transport\'ees $F_j^t$ commutent :
+pour $i\ne i'$, dans
+$\sum_jE_i^tF_j^tE_{i'}^t=0$ il y a au plus un terme possible,
+car deux termes formeraient un rectangle. Ainsi les $E_i^tF_j^t$
+forment une famille de projections orthogonales.
+
+Appelons $R_t$ la matrice $U$ dont nous avons effac\'e tous les blocs
+portant l'ar\^ete distingu\'ee du facteur $t$. C'est le produit de
+$U$ par la somme des projections $E_i^tF_j^t$ correspondant aux
+ar\^etes restantes. C'est donc une isom\'etrie partielle. Le rang
+est sa masse totale, soit $D_0(1-c_t)$.
+
+Chaque colonne scalaire de $R_t$ rencontre au plus
+$e_t\prod_{u\ne t}d_u$ secteurs de sortie complets. Si $E_i$ d\'esigne
+la projection sur un tel secteur, choisissons une base de
+$\operatorname{Im}R_t$ parmi les colonnes de $R_t$. Les projections
+de ces colonnes engendrent $E_i\operatorname{Im}R_t$. Il s'ensuit que
+\[
+ \sum_i\dim E_i\operatorname{Im}R_t
+ \le e_t\prod_{u\ne t}d_u\,\operatorname{rang}R_t.
+\]
+Le sous-espace $V_i=\sum_tE_i\operatorname{Im}R_t$ contient les
+images de tous les blocs entrants dans $i$, sauf celui qui suit
+les permutations distingu\'ees dans tous les facteurs. Par hypoth\`ese,
+$\sum_i\dim V_i<D_0$. Au moins un secteur $i$ poss\`ede donc un
+vecteur unitaire $v\perp V_i$. Si $L$ est le bloc exceptionnel de
+ce secteur, l'identit\'e $UU^*=I$, comprim\'ee au secteur $i$,
+donne $LL^*v=v$ : toutes les autres contributions s'annulent sur
+$v$. Cela conclut.
+\end{proof}
+
+\begin{corollary}[Le produit des num\'erateurs]
+Posons $A_q=(I+(q-1)P)/q$, o\`u $q\ge2$ est entier et $P$ est un
+cycle de longueur $N\ge3$. Si $q>n2^{n-1}$, toute r\'ealisation
+plate de $A_q^{\otimes n}$ dont les phases sont enti\`eres
+alg\'ebriques exige
+\[
+                         (q-1)^n\mid k.
+\]
+Si $(q,N)=1$, elle exige m\^eme $q(q-1)^n\mid k$.
+\end{corollary}
+\begin{proof}
+Les supports des facteurs sont sans rectangle. Dans le lemme,
+$c_t=(q-1)/q$, $d_t=2$, $e_t=1$. Il existe donc un bloc $L$ de
+poids $((q-1)/q)^n$ ayant une valeur singuli\`ere un. Tous ses
+coefficients ont pour module $\sqrt{(q-1)^n/(kq^n)}$. Par cons\'equent,
+\[
+                   Z=\sqrt{\frac{kq^n}{(q-1)^n}}\,L
+\]
+a des coefficients entiers alg\'ebriques et $ZZ^*$ a la valeur
+propre rationnelle $kq^n/(q-1)^n$. Elle est donc enti\`ere. Le premier
+r\'esultat suit de $(q,q-1)=1$. Le bloc grossier portant la transition
+rare dans un facteur a rang $kN^{n-1}/q$, puisque c'est une isom\'etrie
+partielle. Si $(q,N)=1$, il impose $q\mid k$.
+\end{proof}
+
+La normalisation des phases sur un arbre couvrant, comme dans
+l'holonomie arithm\'etique, montre que cette nouvelle obstruction
+est aussi invariante par jauge. Elle est plus forte que la contrainte
+obtenue en consid\'erant une seule compression grossi\`ere : le
+num\'erateur est ici \`a la puissance $n$. La condition sur $q$ et $n$
+ne peut \^etre omise dans cet argument.
+
+\section{Les droites et le temps}
+\label{sec:transitions-oubli-instants}
+\subsection{Des transitions ind\'ependantes port\'ees par des droites}
+
+Deux projections peuvent ne pas commuter et cependant produire,
+sous des observations successives, des probabilit\'es ind\'ependantes.
+C'est dans cette distinction entre amplitude et probabilit\'e que se
+trouve une nouvelle mani\`ere de partager la m\'emoire.
+
+\begin{theorem}
+Soient $q\ge3$, $p=1/q$, $r=q-1$ et $\theta=\arcsin(1/\sqrt q)$.
+Pour chaque $t=1,\ldots,n$, soit $P_t$ une permutation cyclique de
+longueur $N_t\ge3$ et $A_t=pI+(1-p)P_t$. Si
+\[
+                         (n-1)\theta\le\frac\pi2,
+\]
+alors $\bigotimes_t A_t$ poss\`ede une r\'ealisation en masses de
+m\'emoire $q$. Si au moins un $t$ v\'erifie
+$\gcd(q,\prod_{s\ne t}N_s)=1$, cette m\'emoire est minimale.
+\end{theorem}
+
+\begin{proof}
+\emph{I. Le Gram des droites.} Posons $c=(1+\mathrm i\sqrt r)/q$.
+Nous cherchons des vecteurs unitaires $u_1,\ldots,u_n$ dont le Gram
+$G_n$ a diagonale $1$, coefficients $c$ au-dessus de la diagonale et
+$\bar c$ au-dessous. Nous avons
+\[
+ |c|^2=p,\qquad |1-c|^2=1-p,\qquad 1-c=\sqrt{1-p}\,e^{-\mathrm i\theta}.
+\]
+En soustrayant simultan\'ement chaque ligne de la pr\'ec\'edente
+(c'est-\`a-dire en rempla\c{c}ant la ligne $i<n$ par $L_i-L_{i+1}$),
+les $n-1$ premi\`eres lignes deviennent bidiagonales, de coefficients
+$1-\bar c$ et $-(1-c)$. Avec $\zeta=(1-\bar c)/(1-c)=e^{2\mathrm i\theta}$,
+le compl\'ement de Schur de ces lignes donne
+\[
+ \det G_n=(1-\bar c)^{n-1}
+   \left(1+\bar c\sum_{j=1}^{n-1}\zeta^{-j}\right)
+   =(1-p)^{(n-1)/2}\cos((n-1)\theta).
+\]
+La seconde \`egalit\'e r\'esulte de $c\zeta/(1-\zeta)=-1/2$.
+Les mineurs principaux initiaux de tailles inf\'erieures \`a $n$ sont
+strictement positifs ; celui de taille $n$ est positif ou nul.
+Le crit\`ere de Sylvester, ou le compl\'ement de Schur au dernier
+rang, donne $G_n\succeq0$. On a $n\le q$ : pour $q=3,4$ cela se
+v\'erifie directement ; pour $q\ge5$ on utilise
+$\theta\ge1/\sqrt q$ et $1+\pi\sqrt q/2\le q$. Ce Gram est donc
+r\'ealisable dans $\mathbb C^q$.
+
+\emph{II. Les amplitudes entre deux retours.} Soient
+$E_j=u_ju_j^*$ et $Q_j=I-E_j$. Pour $a<b$, l'expansion du produit
+ordonn\'e fournit
+\[
+ u_b^*Q_{b-1}\cdots Q_{a+1}u_a
+ =\bar c(1-\bar c)^{b-a-1}.
+\]
+En effet un terme de degr\'e $h$ est une cha\^ine croissante de $h$
+indices interm\'ediaires et apporte $(-1)^h\bar c^{h+1}$.
+La norme carr\'ee de cette amplitude vaut $p(1-p)^{b-a-1}$.
+En partant d'une droite $u_a$, une suite de $\ell$ projections
+compl\'ementaires situ\'ees imm\'ediatement apr\`es $a$ laisse donc une
+norme carr\'ee
+\[
+ 1-\sum_{j=0}^{\ell-1}p(1-p)^j=(1-p)^\ell.
+\]
+C'est la somme t\'elescopique des pertes de norme, puisqu'\`a chaque
+projection orthogonale la perte est la norme carr\'ee de la composante
+sur la droite rejet\'ee. En ordre inverse on obtient la m\^eme formule
+pour les projections situ\'ees avant $a$, en conjuguant $c$.
+
+Soit maintenant un mot de longueur $n$ comportant $h\ge1$ lettres rares
+$E_{a_1},\ldots,E_{a_h}$, toutes les autres lettres \`etant les $Q_j$.
+Son produit ordonn\'e est de rang un, factoris\'e entre le vecteur qui
+pr\'ec\`ede la premi\`ere lettre rare, celui qui suit la derni\`ere,
+et les $h-1$ amplitudes interm\'ediaires. Sa norme de Hilbert--Schmidt
+carr\'ee vaut exactement
+\[
+                         p^{h-1}(1-p)^{n-h}.
+\]
+Diviser par $q$ donne $p^h(1-p)^{n-h}$. Le mot sans lettre rare a
+\`a son tour la masse normalis\'ee $(1-p)^n$ : la somme des deux
+pertes compl\'ementaires \`a chaque \`etape conserve la norme carr\'ee,
+et la somme des masses de tous les mots vaut un.
+
+\emph{III. Le mouvement spatial.} Sur
+$\bigotimes_t\mathbb C^{N_t}\otimes\mathbb C^q$, on note encore $P_t$
+la permutation du facteur $t$ prolong\'ee par l'identit\'e. Chacun des
+op\'erateurs
+\[
+                     I\otimes E_t+P_t\otimes Q_t
+\]
+est unitaire, puisque $E_t,Q_t$ sont des projections orthogonales
+compl\'ementaires. Leur produit, dans l'ordre $n,\ldots,1$, est donc
+unitaire. Les supports spatiaux des $2^n$ mots sont disjoints, puisque
+chaque cycle est sans point fixe. Les normes calcul\'ees ci-dessus
+sont exactement les masses de $\bigotimes_t A_t$, avec m\'emoire $q$.
+
+Pour la minoration, dans n'importe quelle r\'ealisation de m\'emoire
+$k$, regroupons les indices selon le seul facteur $t$. L'absence de
+rectangle dans ce facteur rend chaque bloc grossier une isom\'etrie
+partielle : les projections de sortie et d'entr\'ee transport\'ees
+commutent, car deux indices de sortie distincts ont au plus un voisin
+commun. Le rang du bloc rare est par sa masse
+$k\prod_{s\ne t}N_s/q$. Si le produit des tailles est premier \`a $q$,
+l'int\'egralit\'e du rang impose $q\mid k$.
+\end{proof}
+
+Ainsi la m\'emoire $q$ peut porter non seulement deux facteurs, mais
+jusqu'\`a $1+\lfloor\pi/(2\theta)\rfloor$ facteurs. Ce nombre cro\^it
+comme $\pi\sqrt q/2$. Il s'agit de masses et non de la platitude
+coefficient par coefficient. La construction n'est pas la r\'ep\'etition
+d'un m\^eme dispositif : ses droites sont choisies pour la longueur
+de la suite.
+
+\paragraph{Une rencontre avec l'arithm\'etique.}
+Si $q>n2^{n-1}$ et les tailles des cycles sont toutes premi\`eres \`a $q$,
+le lemme des directions rares impose, pour la r\'ealisation plate
+\`a phases enti\`eres alg\'ebriques, $q(q-1)^n\mid k$. Sous la condition
+angulaire ci-dessus, nous avons donc simultan\'ement
+\[
+ k_{\mathrm{masses}}=q,\qquad
+ k_{\mathrm{cyc}}\ge q(q-1)^n.
+\]
+Cette derni\`ere in\'egalit\'e emploie le lemme pr\'ec\'edent ; la
+construction en masses, elle, en est ind\'ependante. Par exemple, pour
+$q=257$ et $n=5$, la m\'emoire en masses est $257$ tandis que la
+m\'emoire cyclotomique est au moins $257\cdot256^5$ (cycles de
+longueur trois). Il ne s'agit pas d'une borne sur la m\'emoire plate
+\`a phases complexes libres, ni d'une \`egalit\'e cyclotomique.
+
+\section{Le premier retour sous un mouvement fixe}
+
+La construction des droites pr\'ec\'edente laisse une question :
+les m\^emes probabilit\'es pourraient-elles na\^itre de la r\'ep\'etition
+d'un m\^eme mouvement ? Le caract\`ere fini de la m\'emoire donne ici
+une obstruction plus subtile que sa seule dimension.
+
+\begin{theorem}[Le retour sans souvenir]
+Soit $W$ un unitaire d'un espace complexe de dimension finie, $u$
+un vecteur unitaire et $Q=I-uu^*$. Partant de $u$, on applique
+successivement $W$ et l'observation des deux projections $uu^*,Q$.
+Si la loi du premier retour sur $\mathbb C u$ est exactement
+\[
+                  |u^*W(QW)^{j-1}u|^2=p(1-p)^{j-1},
+                  \qquad j\ge1,
+\]
+avec $0<p<1$, alors $p=1/2$. Ce cas est r\'ealis\'e en dimension deux.
+\end{theorem}
+
+\begin{proof}
+\emph{I. Une fonction int\'erieure rationnelle.} Dans la d\'ecomposition
+$\mathbb C u\oplus u^\perp$, \'ecrivons
+\[
+                 W=\begin{pmatrix}a&b\\c&D\end{pmatrix}.
+\]
+La s\'erie des amplitudes de retour, avec un d\'ecalage d'un indice,
+est
+\[
+ f(z)=a+z b(I-zD)^{-1}c=\sum_{m\ge0} f_m z^m.
+\]
+Elle v\'erifie $|f_m|^2=p(1-p)^m$. Cette d\'ecroissance assure
+l'holomorphie dans un voisinage du disque ferm\'e. Pour $|z|=1$,
+hors d'un ensemble fini, posons $x=z(I-zD)^{-1}c$. Alors
+\[
+                    W(1,x)=(f(z),z^{-1}x).
+\]
+L'unitarit\'e donne $|f(z)|=1$, et la continuit\'e prolonge cette
+identit\'e sur le cercle entier. En divisant $f$ par les facteurs de
+Blaschke de ses z\'eros dans le disque, on obtient une fonction
+holomorphe sans z\'ero, de module un sur le bord. Le principe du
+maximum appliqu\'e \`a cette fonction et \`a son inverse la rend
+constante. Ainsi
+\[
+ f(z)=\lambda\prod_{j=1}^{d}\frac{z-\alpha_j}{1-\bar\alpha_j z},
+ \qquad |\lambda|=1,\quad 0<|\alpha_j|<1.
+\]
+Aucun z\'ero n'est nul, car $|f(0)|^2=p>0$. La fonction n'est pas
+constante, puisque tous ses coefficients sont non nuls en module.
+
+\emph{II. Tous les p\^oles ont m\^eme distance.} Posons
+$\rho=\sqrt{1-p}$. La d\'ecomposition en fractions simples donne,
+pour $m$ assez grand,
+\[
+                      f_m=\sum_{j=1}^{s}P_j(m)\lambda_j^m,
+\]
+o\`u les $\lambda_j$ sont les inverses distincts des p\^oles de $f$,
+et $P_j$ des polyn\^omes non nuls. Il n'y a pas de simplification
+entre num\'erateur et d\'enominateur de la formule de Blaschke : leurs
+z\'eros se trouvent de part et d'autre du cercle. Les $\lambda_j$
+sont donc exactement les $\bar\alpha_j$ distincts.
+
+Les suites exponentielles-polynomiales de bases distinctes non
+nulles sont lin\'eairement ind\'ependantes. On peut le voir par les
+p\^oles distincts de leurs s\'eries g\'en\'eratrices (ou par les
+op\'erateurs de d\'ecalage). D\'eveloppons
+\[
+ p\rho^{2m}=|f_m|^2=
+ \sum_{i,j}P_i(m)\overline{P_j(m)}(\lambda_i\bar\lambda_j)^m.
+\]
+Si $\mu=\min_j|\lambda_j|$, le coefficient polynomial de la base
+r\'eelle positive $\mu^2$ est la somme des $|P_j(m)|^2$ pour
+$|\lambda_j|=\mu$. En effet, les deux modules doivent atteindre le
+minimum et leurs arguments co\"incider, d'o\`u $i=j$. Ce coefficient
+ne peut s'annuler. L'ind\'ependance force $\mu^2=\rho^2$.
+Le m\^eme raisonnement avec le module maximal donne
+$\max_j|\lambda_j|=\rho$. Ainsi $|\alpha_j|=\rho$ pour tout $j$,
+y compris les multiplicit\'es. En particulier,
+\[
+                         p=|f(0)|^2=(1-p)^d.
+\]
+
+\emph{III. La somme des temps.} Le nombre de tours de $f$ sur le
+cercle vaut $d$, par la formule de Blaschke ou le principe de
+l'argument. Comme $|f|=1$ sur le cercle, la formule de Parseval
+appliqu\'ee \`a la d\'eriv\'ee donne directement
+\[
+ d=\frac1{2\pi}\int_0^{2\pi}
+  \overline{f(e^{it})}e^{it}f'(e^{it})\,dt
+   =\sum_{m\ge0}m|f_m|^2=\frac{1-p}{p}.
+\]
+La convergence est absolue, par la d\'ecroissance g\'eom\'etrique.
+Nous avons donc $p=1/(d+1)$, et la relation pr\'ec\'edente devient
+\[
+                  \left(1-\frac1{d+1}\right)^d=\frac1{d+1}.
+\]
+Pour $d>1$, l'in\'egalit\'e stricte de Bernoulli contredit cette
+identit\'e. Il reste $d=1$, donc $p=1/2$.
+L'exemple d'ordre deux est le Walsh normalis\'e
+$W=2^{-1/2}\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$,
+avec $u=(1,0)^T$ : l'amplitude au premier pas vaut $2^{-1/2}$,
+et au pas $j\ge2$ vaut $2^{-1}(-2^{-1/2})^{j-2}$.
+\end{proof}
+
+Ce r\'esultat concerne le retour de rang un et le mouvement
+stationnaire. Il ne pr\'etend pas exclure les projecteurs de rang
+plus grand, les mouvements variables ou les unitaires sans
+factorisation en observations successives. La relation entre les
+amplitudes de retour et les fonctions de Schur, ainsi que
+l'interpr\'etation topologique du temps moyen, sont classiques :
+voir F. A. Gr\"unbaum, L. Vel\'azquez, A. H. Werner et R. F. Werner,
+\emph{Recurrence for discrete time unitary evolutions},
+Commun. Math. Phys. 320 (2013), 543--569,
+DOI 10.1007/s00220-012-1645-2. L'argument suppl\'ementaire ici est
+celui des p\^oles extr\^emaux et de la loi g\'eom\'etrique exacte.
+
+\paragraph{Une obstruction finie.}
+Dans un espace de dimension $q\ge3$, on ne peut m\^eme pas prescrire
+cette loi pour les $q$-m\'emoires stationnaires sur une longueur
+arbitraire. Plus pr\'ecis\'ement, pour $p\ne1/2$ dans $(0,1)$,
+l'accord des probabilit\'es de retour avec la loi g\'eom\'etrique
+aux pas $1,\ldots,(q-1)^2+2$ est impossible.
+En effet, la suite
+\[
+ |bD^j c|^2-p(1-p)^{j+1},\qquad j\ge0,
+\]
+est un coefficient matriciel de
+$(D\otimes\bar D)\oplus(1-p)$, de dimension $(q-1)^2+1$.
+Par Cayley--Hamilton, l'annulation de ses $(q-1)^2+1$ premiers
+termes implique son annulation identique. Le premier pas est
+$|a|^2=p$ ; on retrouverait donc la loi g\'eom\'etrique infinie,
+ce que le th\'eor\`eme exclut.
+
+Dans le dispositif stationnaire de $n$ observations successives
+avec m\'emoire initialement maximalement m\'elang\'ee, des r\'esultats
+ind\'ependants de probabilit\'e rare $p=1/q$ imposeraient cette
+loi pour tous les retours jusqu'au pas $n-1$ (conditionnons sur
+la premi\`ere observation rare). Ainsi $n\ge(q-1)^2+3$ est
+impossible dans cette architecture. La condition angulaire obtenue
+pour les droites mobiles n'impose aucune telle limite aux autres constructions.
+
+\subsection{Trois façons d'oublier}
+
+On ne demande plus au mouvement de retrouver une droite, mais seulement
+un sous-espace. Il importe alors de savoir si la loi prescrite doit
+\^etre celle de chaque vecteur, ou seulement celle de leur moyenne.
+Ces deux exigences ne conduisent pas au m\^eme monde.
+
+Soit $E$ un sous-espace non nul, $P$ sa projection orthogonale, et $W$
+un unitaire d'un espace complexe de dimension finie. Partant d'un
+\'etat port\'e par $E$, on applique $W$, puis on observe $P$ et $I-P$,
+et on recommence tant que l'observation n'a pas donn\'e $P$. On note
+$T$ l'instant du premier retour. On ne consid\`ere ici que cette
+premi\`ere excursion, et non l'ind\'ependance de toutes les observations
+successives.
+
+\begin{theorem}[L'oubli et l'\'etat initial]
+Pour $0<p<1$, consid\'erons la loi
+\[
+                    \Pr(T=j)=p(1-p)^{j-1},\qquad j\geq1.
+\]
+En dimension finie, cette loi est r\'ealisable :
+\begin{enumerate}
+\item pour tout vecteur unitaire de $E$, avec le m\^eme param\`etre,
+      si et seulement si $p=1/2$ ;
+\item pour l'\'etat maximalement m\'elang\'e sur $E$, si et seulement
+      si $p$ est rationnel ;
+\item pour un vecteur unitaire particulier de $E$, pour tout $p$ r\'eel.
+\end{enumerate}
+Dans le deuxi\`eme cas, si $p=u/v$ en termes premiers entre eux,
+la dimension de l'espace engendr\'e par les it\'er\'es de $E$ est
+un multiple de $v$. Pour $p\geq1/2$, cette dimension peut \^etre
+exactement $v$.
+\end{theorem}
+
+\paragraph{I. La compression.}
+On remplace l'espace ambiant par $H_0=\sum_{j\geq0}W^jE$. Cet espace
+est invariant et, puisque la dimension est finie et $W$ injectif,
+$W(H_0)=H_0$ : c'est un sous-espace r\'eduisant. Notons $r=\dim E$,
+$d=\dim H_0-r$. Dans $E\oplus(H_0\ominus E)$, \`ecrivons
+\[
+                     W=\begin{pmatrix}A&B\\ C&D\end{pmatrix}.
+\]
+Le rayon spectral de $D$ est strictement inf\'erieur \`a un. En effet,
+$D$ est une contraction. Si $Dx=\lambda x$ avec $|\lambda|=1$ et
+$x\ne0$, l'unitarit\'e impose $Bx=0$. Ainsi $Wx=\lambda x$, et
+$x$ est orthogonal \`a tous les $W^jE$, ce qui contredit $x\in H_0$.
+En particulier $D^m\to0$.
+
+Soit $s_n$ la probabilit\'e de survie $\Pr(T>n)$ pour l'\'etat initial
+$P/r$. Puisque $CC^*=I-DD^*$ sur le compl\'ement,
+\[
+\begin{split}
+ r s_n&=\|D^{n-1}C\|_{\mathrm F}^2\\
+      &=\|D^{n-1}\|_{\mathrm F}^2-\|D^n\|_{\mathrm F}^2,
+               \qquad n\geq1.
+\end{split}
+\]
+La somme de cette identit\'e, \`a partir de $n=m+1$, donne
+\[
+              \|D^m\|_{\mathrm F}^2=r\sum_{n>m}s_n.
+\]
+En particulier, la moyenne du temps de retour est $1+d/r$.
+Si $s_n=a^n$ avec $a=1-p$, nous obtenons l'identit\'e fondamentale
+\begin{equation}\label{eq:carnet-oubli-compression}
+             \|D^m\|_{\mathrm F}^2=d a^m,\qquad
+             d=\frac{ra}{p},\qquad m\geq0.
+\end{equation}
+R\'eciproquement, ces identit\'es impliquent la loi g\'eom\'etrique par
+soustraction. En particulier $p=r/(r+d)$, d'o\`u la rationalit\'e et
+l'obstruction dimensionnelle annonc\'ees. C'est la formule de
+r\'ecurrence moyenne pour un sous-espace, ici obtenue directement
+par t\'elescopage.
+
+\begin{lemma}[La norme des puissances]
+Si $L\in\mathrm{GL}_d(\mathbb C)$ et $\|L^m\|_{\mathrm F}^2=d$
+pour tout entier $m\geq0$, alors $L$ est unitaire.
+\end{lemma}
+\begin{proof}
+L'application lin\'eaire $X\mapsto LXL^*$ sur $M_d(\mathbb C)$ est
+inversible. En lui adjoignant l'identit\'e sur une droite, la suite
+$\|L^m\|_{\mathrm F}^2-d$ devient une suite r\'ecurrente dont le
+coefficient extr\^eme, celui permettant de remonter le temps, est
+non nul. Par Cayley--Hamilton, son annulation pour $m\geq0$ implique
+son annulation pour tous les entiers $m$. Les puissances positives
+et n\'egatives de $L$ sont donc born\'ees ; toutes ses valeurs
+propres ont module un. Dans sa forme triangulaire de Schur, la
+somme des modules carr\'es des coefficients diagonaux vaut d\'ej\`a
+$d$. Puisque $\|L\|_{\mathrm F}^2=d$, tout coefficient strictement
+au-dessus de la diagonale est nul. Ainsi $L$ est unitaire.
+\end{proof}
+
+\paragraph{II. L'oubli uniforme.}
+Plus g\'en\'eralement, supposons la loi g\'eom\'etrique en moyenne et
+supposons $A$ inversible. Alors $D$ est inversible : si $Dx=0$,
+$W(0,x)=(Bx,0)$, et l'application de $W^*$ donne $A^*Bx=0$ ;
+l'inversibilit\'e de $A$ et de $W$ force $x=0$. Le lemme appliqu\'e
+\`a $L=D/\sqrt a$ dans \eqref{eq:carnet-oubli-compression} montre
+que
+\[
+                 D=\sqrt a\,V,\qquad V\ \hbox{unitaire}.
+\]
+Par suite $CC^*=pI_d$, donc $d\leq r$ et $p\geq1/2$.
+L'identit\'e $A^*A=I-C^*C$ montre que les carr\'es des valeurs
+singuli\`eres de $A$ sont $a$ (multiplicit\'e $d$) et $1$
+(multiplicit\'e $r-d$). R\'eciproquement, dans une telle colligation
+unitaire avec $D=\sqrt a V$ et $p=r/(r+d)$, la formule de survie
+redonne la loi g\'eom\'etrique en moyenne.
+
+Si cette loi vaut pour tout vecteur unitaire de $E$, le premier
+pas impose $A^*A=pI_r$, donc $A$ inversible. La description ci-dessus
+impose $r=d$ (car $p<1$), puis $a=p=1/2$. La matrice de Hadamard
+normalis\'ee d'ordre deux, ou sa somme directe sur $r$ copies,
+r\'ealise exactement cette loi pour chaque vecteur de $E$.
+On retrouve ainsi le résultat de rang un sans recourir aux pôles.
+
+Cette preuve laisse une empreinte plus fine : toute r\'ealisation
+moyenne de param\`etre $p<1/2$ poss\`ede un premier bloc $A$
+singulier. Il existe donc un \`etat pur qui ne peut revenir d\`es
+le premier pas, bien que la probabilit\'e moyenne du premier retour
+soit positive.
+
+\paragraph{III. Des retards et une seule rotation.}
+Soit maintenant $p$ r\'eel quelconque, $a=1-p$. Choisissons un entier
+$m\geq1$ tel que $x=a^m\leq1/2$. Pour $0\leq j<m$, consid\'erons
+un espace de base
+\[
+            e_0,\ldots,e_j,\quad f_0,\ldots,f_{m-1},
+\]
+et observons la droite $\mathbb Ce_0$. Le mouvement d\'ecale les
+deux cha\^ines, $e_i\mapsto e_{i+1}$ et $f_i\mapsto f_{i+1}$,
+jusqu'\`a leurs extr\'emit\'es. Il y applique la rotation r\'eelle
+(ici une r\'eflexion orthogonale)
+\[
+ \begin{pmatrix}e_j\mapsto\sqrt x\,e_0+\sqrt{1-x}\,f_0\\
+ f_{m-1}\mapsto\sqrt{1-x}\,e_0-\sqrt x\,f_0\end{pmatrix}.
+\]
+Les images des vecteurs de base sont orthonormales, donc le mouvement
+est unitaire. Son premier retour poss\`ede les seules masses
+\[
+\begin{array}{c|c}
+ \text{instant}&\text{probabilit\'e}\\ \hline
+ j+1&x\\
+ j+1+\ell m,\ \ell\geq1&(1-x)^2 x^{\ell-1}.
+\end{array}
+\]
+Notons $F_j$ cette loi. Notons $G_j$ la loi du retour certain au
+pas $j+1$, obtenue par un cycle pur de longueur $j+1$.
+
+La d\'ecomposition suivante constitue la construction recherch\'ee :
+\begin{equation}\label{eq:carnet-oubli-melange}
+ \boxed{\begin{aligned}
+ p a^{t-1}&=\sum_{j=0}^{m-1}(\lambda_j F_j(t)+\mu_j G_j(t)),\\
+ \lambda_j&=\frac{p a^j x}{(1-x)^2},\qquad
+ \mu_j=\frac{p a^j(1-2x)}{(1-x)^2}.
+ \end{aligned}}
+\end{equation}
+Les poids sont positifs ou nuls, et leur somme vaut un, car
+$\lambda_j+\mu_j=p a^j/(1-x)$. Pour le v\'erifier terme \`a terme,
+\'ecrivons $t=j+1+\ell m$ avec $0\leq j<m$. Si $\ell=0$,
+$\lambda_j x+\mu_j=p a^j$ ; si $\ell\geq1$,
+$\lambda_j(1-x)^2x^{\ell-1}=p a^j x^\ell$. Ces deux identit\'es
+prouvent \eqref{eq:carnet-oubli-melange}.
+
+Prenons la somme orthogonale des mouvements de ces deux familles
+et pour $E$ la somme de leurs droites observ\'ees. Dans le cas d'un
+param\`etre rationnel, les $\lambda_j,\mu_j$ sont rationnels. On
+prend un nombre entier de copies de chaque mouvement proportionnel
+\`a ces poids, en omettant les poids nuls. L'\'etat maximalement
+m\'elang\'e sur $E$ donne pr\'ecis\'ement la combinaison
+\eqref{eq:carnet-oubli-melange}. Ceci ach\`eve la preuve de la
+suffisance rationnelle.
+
+Pour un param\`etre r\'eel quelconque, il suffit au contraire d'une
+seule copie de chacun des mouvements de poids positif. Si $u_j,v_j$
+sont leurs vecteurs observ\'es, l'\'etat pur
+\[
+                  \psi=\sum_j(\sqrt{\lambda_j}u_j+
+                                     \sqrt{\mu_j}v_j)
+\]
+(en omettant les termes nuls) poss\`ede la m\^eme loi de retour :
+les amplitudes issues de composantes distinctes demeurent
+orthogonales. Aucune source de hasard ext\'erieure au mouvement et
+\`a l'observation projective n'est donc n\'ecessaire. En revanche,
+la loi ne vaut pas pour tout autre vecteur de $E$.
+
+\paragraph{IV. Deux exemples.}
+Lorsque $p=u/v\geq1/2$ en termes premiers entre eux, prenons
+$r=u$, $d=v-u$ et la somme directe de $d$ r\'eflexions d'ordre deux
+avec $x=a$, et de $r-d$ identit\'es d'ordre un. Observons une droite
+par composante. Le bloc non observ\'e est $D=-\sqrt a I_d$ ; la formule
+\eqref{eq:carnet-oubli-compression} donne la loi voulue. Le mouvement
+vit dans un espace de dimension $r+d=v$, minimale par la partie I.
+
+Pour $p=1/3$, on peut prendre $m=2$, $x=4/9$. Les poids
+$(\lambda_0,\lambda_1,\mu_0,\mu_1)$ valent
+\[
+                         \frac1{25}(12,8,3,2).
+\]
+Vingt-cinq droites observ\'ees et cinquante directions compl\'ementaires
+suffisent donc \`a une r\'ealisation moyenne. Il ne s'agit pas d'une
+revendication de minimalit\'e. Pour l'\'etat pur particulier, les
+quatre composantes suffisent : leur dimension totale est $3+4+1+2=10$.
+
+\medskip
+L'oubli n'est donc pas une propri\'et\'e absolue du mouvement.
+L'irrationalit\'e est exclue lorsque l'on moyenne uniform\'ement sur
+l'espace observ\'e ; les probabilit\'es s'inscrivent alors dans un
+rapport de dimensions. En autorisant un seul vecteur particulier,
+on rel\^ache cette contrainte arithm\'etique. En exigeant au contraire
+la m\^eme loi pour chaque vecteur, il ne reste qu'une seule valeur
+possible. Ces trois affirmations concernent le premier retour,
+non le processus des retours successifs, dont la loi conditionnelle
+peut conserver une information sur l'\'etat.
+
+\subsection{La partie nilpotente de l'oubli}
+
+Reprenons l'espace observ\'e $E$, de dimension $r$, et l'espace
+$H_0$ engendr\'e par ses it\'er\'es sous le mouvement unitaire $W$.
+Dans la d\'ecomposition orthogonale $E\oplus(H_0\ominus E)$,
+\[
+ W=\begin{pmatrix} A&B\\ C&D\end{pmatrix},\qquad d=\dim(H_0\ominus E).
+\]
+Pour un premier retour g\'eom\'etrique de param\`etre $p\in(0,1)$
+sous l'\'etat maximalement m\'elang\'e sur $E$, on a, en notant
+$a=1-p$,
+\begin{equation}\label{eq:nilpotence-survie}
+ d=ra/p,\qquad \|D^m\|_{\mathrm F}^2=d a^m\quad(m\geq0).
+\end{equation}
+En effet $D^m\to0$, et la probabilit\'e de survie apr\`es $n$ pas,
+multipli\'ee par $r$, vaut
+$\|D^{n-1}\|_{\mathrm F}^2-\|D^n\|_{\mathrm F}^2$.
+Le mouvement est unitaire, mais sa compression ne l'est pas.
+Il s'agit ici de comprendre ce qu'une loi sans m\'emoire impose
+\`a une compression qui n'est plus inversible.
+
+\begin{theorem}[Le spectre du mouvement non observ\'e]
+Toutes les valeurs propres non nulles de $D$ sont de module
+$\sqrt a$ et sont semi-simples. En posant $L=D/\sqrt a$, soit $P$
+la projection spectrale de $L$ sur sa partie inversible, parall\`element
+\`a sa partie nilpotente. Alors
+\[
+                   \|P\|_{\mathrm F}^2=d.
+\]
+Plus pr\'ecis\'ement, si $S=\operatorname{Im}P$, $M=L|_S$ et
+$\tau$ est l'indice de nilpotence sur $\ker P$, alors
+\[
+ \|M^m P\|_{\mathrm F}^2=d\quad(m\in\mathbb Z),\qquad
+ d a^m\leq \dim S\quad(m\geq\tau).
+\]
+On peut prendre $\tau=0$ si la partie nilpotente est absente.
+\end{theorem}
+\begin{proof}
+La d\'ecomposition de Fitting donne $H_0\ominus E=S\oplus\ker P$,
+une somme directe en g\'en\'eral non orthogonale. Pour $m\geq\tau$,
+$L^m=M^mP$, et l'identit\'e \eqref{eq:nilpotence-survie} donne
+$\|M^mP\|_{\mathrm F}^2=d$. La diff\'erence entre cette norme
+au carr\'e et $d$ est un coefficient d'un op\'erateur inversible :
+il suffit de prendre $X\mapsto MXM^*$ sur $\operatorname{End}(S)$,
+avec le vecteur initial $PP^*|_S$, et de lui adjoindre l'identit\'e
+sur une droite. Le polyn\^ome caract\'eristique a un coefficient
+constant non nul ; Cayley--Hamilton permet donc de remonter la
+r\'ecurrence jusqu'\`a tout entier n\'egatif. En particulier $m=0$
+donne $\|P\|_{\mathrm F}^2=d$.
+
+Comme $P|_S=I_S$, on a $\|M^m\|\leq\|M^mP\|_{\mathrm F}$ pour
+tout entier $m$. Les puissances de $M$ et de $M^{-1}$ sont born\'ees,
+ce qui exclut les valeurs propres hors du cercle unit\'e et les
+blocs de Jordan non triviaux. La derni\`ere in\'egalit\'e suit de
+$\operatorname{rang}D^m=\dim S$ pour $m\geq\tau$ : $D$ est une
+contraction, donc chaque valeur singuli\`ere de $D^m$ est au plus un.
+\end{proof}
+
+Dans la d\'ecomposition \emph{orthogonale} $S\oplus S^\perp$, la
+projection spectrale s'\'ecrit
+\[
+ P=\begin{pmatrix}I&X\\0&0\end{pmatrix},\qquad
+ L=\begin{pmatrix}M&MX-XN\\0&N\end{pmatrix},
+\]
+avec $N$ nilpotent sur $S^\perp$. Cette derni\`ere identit\'e vient
+de $LP=PL$. Si $h=\dim S$ et $t=d-h$, la norme de $P$ donne
+\[
+ \|X\|_{\mathrm F}^2=t,\qquad
+ S_m=M^m(I+XX^*)M^{*m},\qquad
+ \operatorname{Tr}S_m=d,\quad\det S_m=\det S_0.
+\]
+Les deux derni\`eres identit\'es valent pour tout entier $m$ : la
+premi\`ere est la norme prolong\'ee, la seconde vient de $|\det M|=1$.
+Pour $m\geq\tau$, on a $a^m S_m\leq I_S$ puisque $D^m$ est une
+contraction. Si $h=2$, les matrices $S_m$ ont toutes le m\^eme
+spectre, car trace et d\'eterminant d\'eterminent alors le polyn\^ome
+caract\'eristique. L'obliquit\'e de $P$ se mesure donc exactement par
+la dimension de la partie transitoire. C'est elle qui compense la
+perte des directions nilpotentes dans la norme des puissances.
+
+\begin{proposition}[Le cas de deux directions observ\'ees]
+Supposons $r=2$ et $p<1/2$. Alors $d>2$, la compression $D$
+a un noyau de dimension un, et sa partie nilpotente est constitu\'ee
+d'un unique bloc de Jordan, de taille au moins deux.
+En particulier, aucune loi moyenne de param\`etre $2/5$ n'est
+r\'ealisable dans cinq dimensions ; aucune loi moyenne de
+param\`etre $1/3$ n'est r\'ealisable dans six dimensions.
+\end{proposition}
+\begin{proof}
+Si $D$ \`etait inversible, le th\'eor\`eme pr\'ec\'edent et
+$\|D\|_{\mathrm F}^2=da$ imposeraient, par triangularisation de Schur,
+$D/\sqrt a$ unitaire. Or $I-DD^*=CC^*$ serait alors de rang $d>2$,
+ce qui est impossible. Donc $D$ est singulier.
+
+Puisque $\operatorname{rang}(I-DD^*)\leq2$, au moins $d-2$ valeurs
+singuli\`eres valent un. Par \eqref{eq:nilpotence-survie}, leur
+somme carr\'ee totale vaut $da=d-2+2p$. Comme $0<2p<1$ et qu'il y a
+au moins un z\'ero, le spectre de $DD^*$ est exactement
+\[
+            \underbrace{1,\ldots,1}_{d-2},\quad 2p,\quad0.
+\]
+En particulier $\dim\ker D=1$ et il n'existe qu'un bloc nilpotent.
+Notons $t$ sa taille, de sorte que $h=d-t$.
+
+Supposons d'abord $t=1$. Alors $X$ n'a qu'une colonne, et
+$\|X\|_{\mathrm F}^2=1$. Dans les notations du th\'eor\`eme,
+$DD^*$ restreint \`a $S$ vaut $a S_1$, et son d\'eterminant vaut
+$2a^{d-1}$, car $\det(I+XX^*)=2$. Le produit des valeurs propres
+non nulles de $DD^*$ vaut aussi $2p$. Il faudrait donc
+$p=a^{d-1}$. En \`ecrivant $p=u/v$ sous forme irr\'eductible, cette
+\'egalit\'e force $v^{d-2}$ \`a diviser $(v-u)^{d-1}$, impossible
+pour $v>1$ et $d>2$. Donc $t\geq2$.
+
+Pour $p=2/5$ on a $d=3$, d'o\`u $t=2$ (la partie stable ne peut
+\^etre nulle). Mais $\|D^2\|_{\mathrm F}^2=3(3/5)^2=27/25>1$,
+alors que $D^2$ est de rang un et contractant : contradiction.
+
+Pour $p=1/3$, on a $d=4$. Le cas $t=3$ est exclu de la m\^eme
+fa\c con par $4(2/3)^3=32/27>1$. Il reste $t=2$, $h=2$.
+L'in\'egalit\'e $a^2 S_2\leq I$ et $\operatorname{Tr}S_2=4$ donnent
+$\lambda_{\min}(S_2)\geq4-1/a^2=7/4$. Comme $h=2$, $S_1$ et $S_2$
+ont m\^eme spectre. D'o\`u
+\[
+                         a S_1\geq \tfrac76 I_S.
+\]
+Soit $e$ un vecteur unitaire de $\ker N$ et $f$ un vecteur unitaire
+qui le compl\`ete dans $S^\perp$. Puisque $Ne=0$, la restriction
+de $D$ \`a $S\oplus\mathbb Ce$, dont l'image est dans $S$, a pour
+produit par son adjoint
+\[
+ a M(I+Xee^*X^*)M^*=a S_1-a(MXf)(MXf)^*.
+\]
+Cette matrice est au plus $I_S$ car $D$ est contractant. Pourtant,
+sur une droite orthogonale \`a $MXf$, sa forme quadratique vaut au
+moins $7/6$ sur les vecteurs unitaires. Contradiction.
+\end{proof}
+
+En particulier le minimum de dimension pour $p=1/3$ est au moins
+neuf : le rapport de dimensions impose un multiple de trois,
+et trois et six sont exclus. Pour $p=2/5$ il est au moins dix.
+Ces bornes ne pr\'etendent pas classer les compressions singuli\`eres.
+
+\paragraph{Une nouvelle combinaison de retards.}
+Pour $a\in(1/2,1/\sqrt2]$, posons $p=1-a$ et
+\[
+                       c=\frac{1-2a^2}{2a-1}.
+\]
+Notons $F_{j,m}$ la loi produite par le mouvement de deux cha\^ines
+du paragraphe pr\'ec\'edent : les longueurs sont $j+1$ et $m$, et le
+coin orthogonal a pour poids $x=a^m$. Ses masses sont $x$ au pas
+$j+1$, puis $(1-x)^2x^{\ell-1}$ aux pas $j+1+\ell m$,
+$\ell\geq1$. Enfin $G_0$ est le retour certain au premier pas.
+
+\begin{proposition}[Quatre mouvements]
+Pour tout $t\geq1$, on a l'identit\'e de lois
+\[
+ \boxed{\bigl(1+a+2c\bigr)p a^{t-1}
+ = F_{0,2}(t)+a F_{1,2}(t)+c F_{1,1}(t)+c G_0(t).}
+\]
+Ainsi, lorsque $a$ est rationnel, une somme directe finie de ces
+quatre mouvements donne la loi g\'eom\'etrique pour la moyenne uniforme.
+\end{proposition}
+\begin{proof}
+Les poids sont positifs ou nuls. Posons $R=1+a+2c$. Le choix de
+$c$ donne $Rp=a^2+c$. Aux deux premiers instants, le membre de
+droite vaut respectivement $a^2+c$ et $a(a^2+c)$. Au troisi\`eme
+instant, il vaut $(1-a^2)^2+c p^2$. Or
+\[
+ (1-a^2)^2+c p^2-a^2(a^2+c)
+ =1-2a^2-c(2a-1)=0.
+\]
+Au quatri\`eme instant, il est $a$ fois le troisi\`eme. Au-del\`a,
+chaque terme non nul se multiplie par $a^2$ lorsque l'on ajoute
+ deux \`a l'instant. Ceci donne l'identit\'e pour tout $t$.
+Pour $a$ rationnel, on multiplie les quatre poids par un d\'enominateur
+commun et prend le nombre correspondant de copies, avec une seule
+direction observ\'ee par copie.
+\end{proof}
+
+Pour $p=1/3$, $a=2/3$, $c=1/3$. Trois copies de $F_{0,2}$, deux
+de $F_{1,2}$, une de $F_{1,1}$ et une de $G_0$ donnent la loi
+exacte sur sept directions observ\'ees. La dimension totale est
+\[
+                     3\cdot3+2\cdot4+1\cdot3+1=21.
+\]
+Ainsi, en notant $\delta(p)$ le minimum de la dimension de l'espace
+cyclique pour l'\'etat maximalement m\'elang\'e,
+\[
+                        9\leq \delta(1/3)\leq21,
+ \qquad \delta(1/3)\in3\mathbb Z.
+\]
+Il reste à combler cet écart. Les sept droites de la construction
+se partagent entre quatre mouvements indépendants. Peut-on faire
+circuler les directions transitoires et les directions stables
+dans un même mouvement ?
+\subsection{Trois cellules pour une loi sans m\'emoire}
+
+Au lieu de réserver à chaque retard un espace distinct, faisons passer
+les deux sortes de directions par les mêmes cellules. La phase d'une
+seule transition permettra de régler la norme de plusieurs puissances
+simultanément.
+
+Notons $\delta(p)$ la dimension minimale de l'espace cyclique d'un
+syst\`eme unitaire dont la loi du premier retour, pour l'\'etat
+maximalement m\'elang\'e de l'espace observ\'e, est g\'eom\'etrique de
+paramètre $p$. La formule de survie~\eqref{eq:carnet-oubli-compression}
+ram\`ene le probl\`eme, avec $a=1-p$, \`a
+\[
+  \|D^m\|_{\mathrm F}^2=d a^m,\qquad d=ra/p,\qquad m\geq0.
+\]
+Ici $D$ est la compression sur l'espace non observ\'e, de dimension
+$d$, et $r$ la dimension observée.
+
+\begin{lemma}[Le tour des cellules]
+Soient $0<a<1$, $p=1-a$, et $l\geq1$. Dans chaque cellule, prenons
+une direction observ\'ee, une stable et une transitoire. Soient
+$b_j\in[0,1]$ et $|z_j|=1$, pour $j\in\mathbb Z/l\mathbb Z$.
+La compression du mouvement de la cellule $j$ vers la cellule
+$j+1$ peut \^etre choisie sous la forme
+\[
+ T_j=\begin{pmatrix}\sqrt a&\sqrt{p(1-b_j^2)}z_j\\0&b_j\end{pmatrix}.
+\]
+Si l'un des $b_j$ est nul, il suffit de v\'erifier
+\[
+ \sum_{j=0}^{l-1}\|T_{j+m-1}\cdots T_j\|_{\mathrm F}^2
+ = 2l a^m\qquad(1\leq m\leq l)
+\]
+pour obtenir $\|D^m\|_{\mathrm F}^2=2l a^m$ pour tout $m\geq0$.
+On peut ajouter des directions observ\'ees portant l'identit\'e,
+ou prendre plusieurs copies du mouvement, pour satisfaire le
+rapport de dimensions.
+\end{lemma}
+\begin{proof}
+Dans les coordonn\'ees $(e,s,t)$ (observ\'ee, stable, transitoire),
+la matrice locale est le produit de deux unitaires :
+\[
+ U_j=\begin{pmatrix}\sqrt a&-\sqrt p&0\\\sqrt p&\sqrt a&0\\0&0&1\end{pmatrix}
+ \begin{pmatrix} b_j&0&\sqrt{1-b_j^2}z_j\\
+ 0&1&0\\-\sqrt{1-b_j^2}\overline z_j&0&b_j\end{pmatrix}.
+\]
+On l'applique de la cellule $j$ vers la cellule $j+1$. Les
+espaces images de cellules distinctes sont orthogonaux, donc le
+mouvement global est unitaire, et sa compression est bien celle
+annonc\'ee. Les blocs de $D^m$ sont les produits ordonn\'es du lemme.
+Apr\`es $l$ pas, chacun de ces produits a une seconde ligne nulle ;
+les multiplications ult\'erieures les multiplient simplement par
+$\sqrt a$. Cela prouve l'assertion. Le rayon spectral de $D$ est
+$\sqrt a<1$ (la partie transitoire est nilpotente), de sorte que
+l'espace cyclique est l'espace entier : un compl\'ement r\'eduisant
+orthogonal \`a l'espace observ\'e donnerait une partie unitaire de $D$.
+\end{proof}
+
+\begin{theorem}[Trois dimensions minimales]\label{retour:trois-minima}
+On a exactement
+\[
+ \boxed{\delta(1/3)=9,\qquad\delta(2/5)=10,\qquad\delta(3/7)=7.}
+\]
+\end{theorem}
+\begin{proof}
+Pour $p=1/3$, prenons $a=2/3$ et trois cellules,
+\[
+ T_0=\begin{pmatrix}\sqrt{2/3}&0\\0&1\end{pmatrix},\quad
+ T_1=\begin{pmatrix}\sqrt{2/3}&z/\sqrt6\\0&1/\sqrt2\end{pmatrix},\quad
+ T_2=\begin{pmatrix}\sqrt{2/3}&1/\sqrt3\\0&0\end{pmatrix},
+ \qquad z=\frac{\sqrt6+i\sqrt{10}}4.
+\]
+Notons $w=z/3+1/\sqrt6$. Le choix de la phase donne
+$|w|^2=4/9$. Les sommes des normes carr\'ees au premier, au second
+et au troisi\`eme pas sont respectivement
+\[
+ 4,\qquad 3a^2+\frac16+\frac12+|w|^2+\frac29=\frac83,
+ \qquad 3a^3+(1+a)|w|^2+\frac{a^2}3=\frac{16}9.
+\]
+Ce sont bien $6a^m$ pour $m=1,2,3$. Le lemme donne toutes les
+puissances. Il y a trois directions observ\'ees et six non observ\'ees,
+donc la dimension est neuf. Les dimensions trois et six ont \`a
+leur tour été exclues par les obstructions de rang un et deux. Toute
+r\'ealisation a une dimension divisible par trois.
+
+Pour $p=2/5$, prenons $a=3/5$, trois cellules avec
+$b_0=b_1=1/\sqrt2$, $b_2=0$, et les coefficients hors diagonale
+$z_0/\sqrt5,z_1/\sqrt5,\sqrt{2/5}$. La norme du premier pas est
+$18/5$. La condition du deuxi\`eme pas et, sous cette condition,
+celle du troisi\`eme se r\'eduisent respectivement \`a
+\begin{align*}
+ \sqrt{30}\operatorname{Re}(z_0\overline z_1)
+       +2\sqrt{15}\operatorname{Re}z_1&=5/4,\\
+ 3\sqrt2\operatorname{Re}z_0+\sqrt{15}\operatorname{Re}z_1&=5/4.
+\end{align*}
+En effet, les coefficients hors diagonale des trois produits de
+longueur deux sont
+\[
+ v_0=\frac{\sqrt3}5z_0+\frac{z_1}{\sqrt{10}},\quad
+ v_1=\frac{\sqrt3}5z_1+\frac1{\sqrt5},\quad v_2=\frac{\sqrt6}5.
+\]
+La somme de leurs modules carr\'es doit \^etre $3a^2-1/4$.
+Au troisi\`eme pas ils deviennent $\sqrt a v_0+1/\sqrt{10}$,
+$\sqrt a v_1,\sqrt a v_2$ ; la somme doit \^etre $3a^3$.
+Ces identit\'es donnent les deux \`equations affich\'ees.
+
+Pour r\'esoudre les deux \`equations, posons $z_1=e^{i\theta}$,
+$0\leq\theta\leq\pi/2$, et
+\[
+ x=\frac{5/4-\sqrt{15}\cos\theta}{3\sqrt2},\qquad
+ z_0=x-i\sqrt{1-x^2}.
+\]
+On a $-1<x<1$ sur tout l'intervalle ; la seconde \`equation est
+satisfaite. La diff\'erence entre les deux membres de la premi\`ere
+est continue ; elle vaut $(29\sqrt{15}-75)/12>0$ en z\'ero,
+et est strictement n\'egative en $\pi/2$. Il existe donc un choix
+des deux phases. Le lemme donne la compression de dimension six.
+Ajoutons une direction observ\'ee portant l'identit\'e : on a quatre
+directions observ\'ees et six non observ\'ees, soit dix dimensions.
+Cinq dimensions sont exclues par le cas de deux directions observées, et la
+dimension doit \^etre multiple de cinq.
+
+Enfin, pour $p=3/7$ et $a=4/7$, prenons deux cellules, avec
+$b_0=1/\sqrt2$, $b_1=0$, $z_1=1$ et
+$z_0=(\sqrt7+i\sqrt{137})/12$. La somme des normes carr\'ees au
+premier pas est $2+a/2=4a$. Au second pas, elle est
+\[
+ 2a^2+ap+\left|\sqrt{ap/2}\,z_0+\sqrt{p/2}\right|^2=4a^2,
+\]
+car $\operatorname{Re}z_0=\sqrt7/12$. Le lemme fournit quatre
+directions non observ\'ees ; une direction observ\'ee portant
+l'identit\'e s'ajoute aux deux cellules, portant la dimension
+observ\'ee \`a trois. Sept dimensions suffisent, et le rapport de
+dimensions interdit toute dimension plus petite.
+\end{proof}
+
+\begin{proposition}[Une famille de dimensions minimales]
+Soit $p=u/v$ en termes premiers entre eux, $3/8\leq p<1/2$.
+Alors
+\[
+ v\mid\delta(p),\qquad
+ \delta(p)\leq \frac{4v}{\gcd(4,v-u)}.
+\]
+En particulier, si $4\mid v-u$, la dimension minimale est $v$.
+\end{proposition}
+\begin{proof}
+Dans deux cellules, prenons $b_1=0$, $z_1=1$ et posons
+$\beta=b_0^2=4-2/a$, de sorte que la norme du premier pas est
+$2+a\beta=4a$. Le second pas exige
+\[
+ 2\sqrt{a\beta(1-\beta)}p\operatorname{Re}z_0
+ =\frac{2(2a-1)^2}{a}.
+\]
+En posant $x=2a-1\in(0,1/4]$, le carr\'e du rapport entre le membre
+de droite et le coefficient de la partie r\'eelle est
+\[
+ \frac{8x^3}{(1+x)(1-x)^2(1-3x)}\leq\frac89<1.
+\]
+En effet le num\'erateur est au plus $1/8$, le d\'enominateur au
+moins $9/64$. On peut donc choisir la phase. Par le lemme, une paire
+de cellules fournit quatre directions non observ\'ees et deux
+observ\'ees, avec toutes les normes souhait\'ees. Prenons
+$n=(v-u)/\gcd(4,v-u)$ copies. Le nombre $r=4nu/(v-u)$ de directions
+observ\'ees est entier et au moins $2n$ puisque $p\geq3/8$. Il suffit
+d'ajouter $r-2n$ directions observ\'ees portant l'identit\'e.
+L'espace total a dimension $4n+r=4v/\gcd(4,v-u)$.
+La divisibilit\'e inf\'erieure est celle du rapport de dimensions.
+\end{proof}
+
+\medskip
+Il n'est plus n\'ecessaire de faire porter chaque retard par un
+mouvement distinct. Les deux sortes de directions traversent la
+m\^eme cellule ; leur interf\'erence, r\'egl\'ee par une phase, fixe la
+norme de la compression. La partie transitoire dispara\^it apr\`es un
+tour, tandis que la partie stable continue de parcourir le cercle.
+C'est cette coexistence d'un cercle et d'une cha\^ine finie qui produit
+une loi g\'eom\'etrique exacte dans un mouvement pourtant r\'eversible.
+
+\section{L'arithmétique des instants de retour}
+
+Une loi g\'eom\'etrique fait intervenir une infinit\'e d'instants.
+Si l'on revient aux lois finies, une autre question se pose : quels
+instants peuvent porter ensemble des probabilit\'es irrationnelles ?
+La r\'eponse ne d\'epend pas seulement de leur nombre, ni m\^eme de
+leur moyenne. Elle d\'epend de leurs relations additives.
+
+Soient $E$ l'espace observ\'e, de dimension $r$, et $H$ l'espace
+cyclique engendr\'e par $E$ sous un unitaire $W$. On part de l'\'etat
+maximalement m\'elang\'e sur $E$. Dans $H=E\oplus E^\perp$,
+\[
+ W=\begin{pmatrix}A&B\\ C&D\end{pmatrix},\qquad
+ F(z)=A+zB(I-zD)^{-1}C=\sum_{t\geq1} A_t z^{t-1}.
+\]
+Ici $A_t$ est l'amplitude du premier retour au pas $t$, et la
+probabilit\'e correspondante est $p_t=r^{-1}\|A_t\|_{\mathrm F}^2$.
+La fonction $F$ est unitaire sur le cercle unit\'e. En effet, $D$
+n'a aucune valeur propre de module un : une telle direction serait,
+par conservation de la norme sous $W$, une direction propre de $W$
+orthogonale \`a tout l'espace cyclique. Pour $|z|=1$, posons
+$y=z(I-zD)^{-1}Cx$. Alors $W(x,y)=(F(z)x,z^{-1}y)$ ; l'\'egalit\'e
+des normes donne $\|F(z)x\|=\|x\|$. Lorsque la loi est port\'ee par
+un ensemble fini $S\subset\mathbb N^*$, $F$ est un polyn\^ome,
+car $p_t=0$ entra\^ine $A_t=0$.
+Le télescopage des probabilités de survie, établi plus haut
+pour l'état $I_E/r$, donne ici
+\begin{equation}\label{eq:arith-instants-dimension}
+                 \dim H=r\sum_{t\in S}t p_t.
+\end{equation}
+Pour la théorie des fonctions de retour et la quantification du temps
+moyen, voir~\cite{retour-sous-espace}.
+
+\begin{lemma}[Les deux retards]
+Soient $P,Q$ des projections orthogonales sur $E$, et $m,n,h$ des
+entiers naturels. Le polyn\^ome unitaire sur le cercle
+\[
+ F(z)=z^h(I-P+z^mP)(I-Q+z^nQ)
+\]
+est une fonction de premier retour d'un mouvement unitaire de dimension
+$r(1+h)+m\operatorname{rang}P+n\operatorname{rang}Q$.
+\end{lemma}
+\begin{proof}
+Pour r\'ealiser $I-P+z^mP$, on adjoint $m$ copies de $PE$ \`a $E$.
+Le mouvement fixe $(I-P)E$ et permute cycliquement $PE$ et ses
+copies : une amplitude dans $PE$ revient apr\`es $m+1$ pas.
+Le cas $m=0$ est l'identit\'e. On compose les mouvements locaux dans
+l'ordre des facteurs, de droite \`a gauche, en leur donnant le m\^eme
+espace observ\'e et des espaces int\'erieurs disjoints. Ce produit
+est unitaire. Sa fonction de retour est le produit des fonctions
+locales. Pour le voir, dans chaque facteur, le vecteur int\'erieur
+$y_j$ satisfait $y_j=z(C_j x_j+D_jy_j)$ ; la sortie est
+$F_j(z)x_j$ et devient l'entr\'ee du facteur suivant. R\'esoudre ces
+\'equations successivement donne exactement la fonction du produit.
+Le facteur $z^h I$ s'obtient par le m\^eme cycle sur tout $E$.
+La compression du produit est triangulaire par blocs, de diagonale
+nilpotente ; elle est donc nilpotente. Aucun sous-espace r\'eduisant
+orthogonal \`a $E$ n'est possible. La dimension annonc\'ee est bien
+celle de l'espace cyclique.
+\end{proof}
+
+\paragraph{Les instants sans relations.}
+Lorsque toutes les diff\'erences positives entre \`el\'ements de $S$
+sont distinctes (un ensemble de Sidon), les coefficients de Fourier
+de $F^*F=FF^*=I$ imposent, pour $s\ne t$,
+\[
+ A_s^*A_t=0,\qquad A_s A_t^*=0.
+\]
+Comme $\sum_t A_t^*A_t=\sum_t A_t A_t^*=I$, il suit que chaque
+$A_t$ est une isom\'etrie partielle. Par exemple,
+$A_t^*A_t=(A_t^*A_t)\sum_s A_s^*A_s=(A_t^*A_t)^2$.
+Les espaces initiaux et finaux de ces isom\'etries forment deux
+sommes orthogonales. Ainsi les probabilit\'es sont n\'ecessairement
+rationnelles ; davantage, il existe une base orthonormale de $E$
+dans laquelle chaque vecteur a un instant de retour certain.
+R\'eciproquement, des cycles purs r\'ealisent toute loi rationnelle
+sur $S$. Si $r_0$ est le d\'enominateur commun minimal des $p_t$,
+la dimension minimale est $r_0\sum_t tp_t$, par
+\eqref{eq:arith-instants-dimension}.
+
+\begin{theorem}[Les relations additives du temps]
+Soit $S\subset\mathbb N^*$ fini et non vide. Dans $\mathbb R^S$,
+notons $e_t$ le vecteur de coordonn\'ee $t$, et posons
+\[
+ V_S=\operatorname{Vect}_{\mathbb R}\{
+ e_a+e_d-e_b-e_c:\ a,d,b,c\in S,\ a+d=b+c\}.
+\]
+Soit $p=(p_t)_{t\in S}$ une loi de probabilit\'e strictement positive
+sur $S$. Les conditions suivantes sont \`equivalentes :
+\begin{enumerate}
+\item $p$ est une loi moyenne de premier retour d'un mouvement
+unitaire de dimension finie, pour un sous-espace observ\'e
+maximalement m\'elang\'e ;
+\item pour toute application $f:S\to\mathbb Z$ qui pr\'eserve les
+relations $a+d=b+c$, on a $\sum_t f(t)p_t\in\mathbb Q$ ;
+\item $p\in\mathbb Q^S+V_S$.
+\end{enumerate}
+Plus pr\'ecis\'ement, pour une r\'ealisation de rang observ\'e $r$,
+\[
+                  r\sum_{t\in S} f(t)p_t\in\mathbb Z
+\]
+pour chacune de ces applications.
+\end{theorem}
+\begin{proof}
+\emph{N\'ecessit\'e.} Soit $F(z)=\sum_{t\in S}A_tz^{t-1}$ la
+fonction de retour. Une application $f$ comme dans l'\'enonc\'e
+est un homomorphisme de Freiman d'ordre deux. Elle a la propri\'et\'e
+que $f(t)-f(s)$ ne d\'epend que de $t-s$. Formons le polyn\^ome de
+Laurent
+\[
+                       F_f(z)=\sum_{t\in S} A_t z^{f(t)}.
+\]
+Il est encore unitaire sur le cercle, car, dans $F_f^*F_f$, on peut
+regrouper les termes selon les anciennes diff\'erences $t-s$.
+Chaque groupe de diff\'erence non nulle s'annule, tandis que le
+groupe de diff\'erence nulle vaut $I$. M\^eme lorsque $f$ n'est
+pas injective, le raisonnement ne change pas.
+
+Le d\'eterminant de $F_f$ est de module un sur le cercle, donc est
+un mon\^ome $\lambda z^k$ ($k\in\mathbb Z$, $|\lambda|=1$).
+En effet, un polyn\^ome de Laurent scalaire ayant deux coefficients
+extr\^emes non nuls distincts ne peut avoir un module constant : le
+coefficient de Fourier de leur plus grande diff\'erence ne s'annule
+pas. Si $f$ est injective, on d\'erive maintenant le d\'eterminant
+et on int\`egre, en utilisant l'orthogonalit\'e des mon\^omes :
+\begin{align*}
+ k&=\frac1{2\pi i}\int_0^{2\pi}
+ \operatorname{Tr}\left(F_f(e^{i\theta})^*
+             \frac{d}{d\theta}F_f(e^{i\theta})\right)d\theta\\
+  &=\sum_{t\in S} f(t)\|A_t\|_{\mathrm F}^2
+    =r\sum_{t\in S} f(t)p_t.
+\end{align*}
+Dans le cas g\'en\'eral, on remplace $f$ par
+$g=f+M\operatorname{id}_S$, o\`u $M$ est un entier assez grand pour
+que $g$ soit injective. Les deux applications $g$ et
+$\operatorname{id}_S$ pr\'eservent les relations. En appliquant la
+formule \`a chacune et en soustrayant, on obtient encore
+$r\sum_t f(t)p_t\in\mathbb Z$.
+
+\emph{G\'eom\'etrie rationnelle.} L'espace $V_S$ est engendr\'e par
+des vecteurs entiers. Son orthogonal admet donc une base enti\`ere,
+form\'ee d'applications $f$ comme dans l'\'enonc\'e. La condition
+rationnelle sur leurs valeurs en $p$ signifie qu'un syst\`eme
+lin\'eaire rationnel, dont l'ensemble des solutions est $p+V_S$,
+admet une solution r\'eelle. Il admet alors une solution rationnelle.
+Les points rationnels sont denses dans cet espace affine.
+
+\emph{Suffisance.} Toute relation non triviale peut, en \'echangeant
+\'eventuellement les deux paires, s'\'ecrire
+\[
+                  a<b\leq c<d,\qquad a+d=b+c.
+\]
+Posons $m=b-a$ et $n=c-a$. Dans un plan, prenons deux projections
+de rang un $P,Q$ telles que $\operatorname{Tr}(PQ)=u\in[0,1]$.
+Par le lemme des deux retards,
+\[
+ z^{a-1}(I-P+z^mP)(I-Q+z^nQ)
+\]
+donne exactement la loi
+\begin{equation}\label{eq:arith-instants-segment}
+ \pi_u=\tfrac12\bigl(u(e_a+e_d)+(1-u)(e_b+e_c)\bigr).
+\end{equation}
+En effet les quatre coefficients ont pour normes carr\'ees
+$u,1-u,1-u,u$. Si $b=c$, les deux termes du milieu s'ajoutent
+orthogonalement pour la norme de Frobenius, car leurs images
+sont contenues dans $PE$ et $(I-P)E$.
+
+Choisissons une base $v_1,\ldots,v_l$ de $V_S$ parmi les relations
+non triviales orient\'ees comme ci-dessus, et notons $\pi^{(j)}_u$
+les lois correspondantes. Prenons de petits poids rationnels
+strictement positifs $w_j$ tels que $\sum_j w_j<1$ et
+$b_0=\sum_j w_j\pi^{(j)}_{1/2}$ soit strictement inf\'erieur \`a $p$
+coordonn\'ee par coordonn\'ee. Comme les points rationnels de
+$p+V_S$ sont denses, choisissons $p_0$ rationnel assez proche de
+$p$ pour que $p_0-b_0$ soit positif et que, dans
+\[
+                       p-p_0=\sum_j \epsilon_j v_j,
+\]
+on ait $|\epsilon_j|\leq w_j/4$. D'o\`u l'identit\'e de lois
+\[
+ p=(p_0-b_0)+\sum_j w_j\pi^{(j)}_{1/2+2\epsilon_j/w_j}.
+\]
+Le premier terme est une combinaison positive rationnelle de
+retours certains. On choisit un entier $r$ qui rende tous les
+$r(p_0-b_0)_t$ et $rw_j/2$ entiers. On prend autant de cycles purs
+et de copies des mouvements plans ci-dessus. La moyenne sur
+l'espace observ\'e de leur somme orthogonale donne exactement $p$.
+Si $V_S=0$, on prend seulement des cycles purs.
+\end{proof}
+
+\paragraph{Les progressions et les ensembles de Sidon.}
+Si $S$ est une progression arithm\'etique compl\`ete, les relations
+entre trois termes cons\'ecutifs obligent tout homomorphisme de
+Freiman \`a \^etre affine en l'indice de progression. Ainsi la seule
+condition, outre la normalisation, est la rationalit\'e de
+l'esp\'erance. A l'autre extr\'emit\'e, si $S$ est un ensemble de
+Sidon, $V_S=0$ et toutes les probabilit\'es doivent \^etre rationnelles.
+Plus g\'en\'eralement, une relation non triviale suffit \`a permettre
+une loi dont certaines probabilit\'es sont irrationnelles, avec
+support exactement $S$ : on prend un mouvement plan de
+\eqref{eq:arith-instants-segment} avec $u$ irrationnel, puis on ajoute
+un cycle pur pour chaque instant de $S$ qui manquerait. L'esp\'erance
+reste rationnelle. La dimension de $V_S$ est le nombre de directions
+r\'eelles ind\'ependantes dans lesquelles ces probabilit\'es peuvent
+varier contin\^ument en conservant toutes les contraintes rationnelles.
+
+\paragraph{Une obstruction que la moyenne ne voit pas.}
+Sur $S=\{1,2,4\}$, prenons
+\[
+ p_1=\frac{\sqrt2}{4},\qquad p_2=1-\frac{3\sqrt2}{8},\qquad
+ p_4=\frac{\sqrt2}{8}.
+\]
+Ces trois nombres sont positifs, et l'esp\'erance est deux.
+Pourtant cette loi est impossible en dimension finie : $S$ est
+sans relations additives non triviales. Sur $\{1,2,3\}$, au
+contraire, toute loi $(u/2,1-u,u/2)$ est r\'ealisable en dimension
+quatre, m\^eme si $u$ est irrationnel. Les trois instants sont en
+progression arithm\'etique ; deux projections suffisent.
+
+\begin{theorem}[Trois instants]
+Pour une loi strictement positive $(x,y,z)$ sur
+$\{t_0,t_0+m,t_0+2m\}$, $m\geq1$, et un rang observ\'e prescrit $r$,
+il existe une r\'ealisation si et seulement si
+\[
+ k=r(y+2z)\in\mathbb Z,\qquad rz\leq\lfloor k/2\rfloor.
+\]
+Si $y+2z=u/v$ en termes premiers entre eux, le rang observ\'e minimal
+est $v$ lorsque $u$ est pair ou $vy\geq1$, et $2v$ sinon.
+La dimension minimale est ce rang multipli\'e par $t_0+m(y+2z)$.
+Si $y+2z$ est irrationnel, il n'existe aucune r\'ealisation finie.
+\end{theorem}
+\begin{proof}
+En retirant le facteur $z^{t_0-1}$ et en rempla\c{c}ant $z^m$ par
+une variable $w$, la fonction de retour devient un polyn\^ome
+matriciel unitaire $H(w)=H_0+wH_1+w^2H_2$ de degr\'e deux.
+Il se factorise en
+\[
+                  H(w)=(I-P+wP)(I-Q+wQ)U
+\]
+avec $P,Q$ projections orthogonales et $U$ unitaire constant.
+Voici la factorisation directe : prendre $P$ projection sur
+$\operatorname{Im}H_2$. L'identit\'e $H_2^*H_0=0$ donne $PH_0=0$,
+et $(I-P+w^{-1}P)H(w)$ est donc un polyn\^ome de degr\'e au plus un,
+unitaire sur le cercle. Appliquer le m\^eme argument \`a son dernier
+coefficient donne le facteur $Q$ et le reste constant $U$.
+
+Si $a=\operatorname{rang}P$, $b=\operatorname{rang}Q$ et
+$\tau=\operatorname{Tr}(PQ)$, les trois normes carr\'ees sont
+\[
+                    r-a-b+\tau,\quad a+b-2\tau,\quad\tau.
+\]
+Le calcul utilise seulement $P^2=P$, $Q^2=Q$ et la trace cyclique.
+N\'ecessairement $a+b=k$, $\tau=rz$, et
+$\max(0,k-r)\leq\tau\leq\min(a,b)\leq\lfloor k/2\rfloor$.
+
+R\'eciproquement, prenons $a=\lfloor k/2\rfloor$,
+$b=\lceil k/2\rceil$. Les traces possibles de deux projections de
+ces rangs couvrent exactement
+$[\max(0,k-r),\lfloor k/2\rfloor]$ : les extr\'emit\'es se r\'ealisent
+par des sous-espaces de coordonn\'ees, et la continuit\'e sur la
+Grassmannienne connexe remplit l'intervalle. La borne inf\'erieure
+est automatique puisque $rx=r-k+rz>0$. La borne sup\'erieure est
+l'hypoth\`ese. Le lemme des retards produit le mouvement requis.
+
+L'int\'egralit\'e de $k$ oblige $r$ \`a \^etre un multiple de $v$.
+Si $k$ est pair, la seconde condition est automatique ; si $k$
+est impair, elle s'\'ecrit $ry\geq1$. Pour $r=v$, ceci donne la
+premi\`ere alternative ; sinon $r=2v$ suffit et est minimal.
+La formule de dimension suit de \eqref{eq:arith-instants-dimension}.
+\end{proof}
+
+\medskip
+La moyenne est le premier des enroulements que l'on aperçoit.
+Chaque façon de renuméroter les instants en préservant leurs relations
+en donne un autre. Là où les différences sont toutes distinctes,
+une base suffit à séparer les retours certains. Qu'une différence
+se répète, et deux droites d'un même plan permettent de faire passer
+continûment du poids d'une paire d'instants à l'autre. L'irrationnel
+entre ainsi dans la loi par une égalité entre quatre entiers.
+
 \chapter{M\'emoire quantique, arithm\'etique et d\'efauts de r\'ealisation}
 \label{chap:memory-next}
 
@@ -11256,21 +14041,18 @@ d\'ecompositions en trois projecteurs de rang $r$ et le tableau
  b_{ii}=a=rt,\qquad b_{ij}=b=\frac{r(1-t)}2\quad(i\ne j),
  \qquad 0\le t\le1.
 \]
-Autrement dit, il s'agit de la r\'ealisation de la famille $B(t)$ du
+Autrement dit, il s'agit de la réalisation de la famille $B(t)$ de la
 section~\ref{sec:fusion-orthogonality} par un unitaire de taille $3r$ dont les blocs ont taille
 $r$. La normalisation est celle de la proposition~\ref{mem:tracial}.
 Notons $t_r$ la plus petite valeur r\'ealisable. Le minimum existe par
 compacit\'e du groupe unitaire ; $t=1$ est toujours r\'ealisable.
 
-\begin{theorem}[Ordre exact du seuil en rang impair]\label{mem:parity}
-Si $r$ est pair, chaque $t\in[0,1]$ est r\'ealisable et $t_r=0$.
-Si $r$ est impair, on a les deux bornes
+\begin{theorem}[Le seuil exact de parité]\label{mem:parity}
+Les paramètres réalisables forment l'intervalle $[t_r,1]$, où
 \begin{equation}\label{mem:parity-bound}
- \frac{1}{r(5+\sqrt{26-10/r})}\le t_r\le\frac{1}{9r}.
+ t_r=\begin{cases}0&\text{si $r$ est pair},\\
+ 1/(9r)&\text{si $r$ est impair}.\end{cases}
 \end{equation}
-De plus, chaque $t\in[1/(9r),1]$ est r\'ealisable. Ainsi le seuil
-pour les rangs impairs est d'ordre $1/r$, avec des constantes absolues.
-Pour $r=1$ les deux bornes co\"incident et valent $1/9$.
 \end{theorem}
 \begin{proof}
 \emph{Construction en rang deux.} Soit $P$ le cycle de longueur trois.
@@ -11295,64 +14077,70 @@ Cet intervalle est exactement $[1/9,r]$. Lorsque $r=1$, on utilise
 seulement le second terme. Cela prouve la majoration et l'assertion
 sur l'intervalle.
 
-\emph{Minoration.} Supposons $r$ impair. Si $a\ge1$, la minoration est
-imm\'ediate. Pour $0\le a<1$, la fraction de $b=(r-a)/2$ vaut
-$f=(1-a)/2$. Pour $i\ne j$, posons
+\emph{L'obstruction.} Montrons une inégalité qui n'exige même pas
+l'égalité des masses hors diagonale. Pour un unitaire $U$ en trois
+secteurs de rang $r$, écrivons $a_j=\|U_{jj}\|_{\rm HS}^2$ et,
+pour $\{i,j,k\}=\{1,2,3\}$, posons
+$\Delta_j=\|U_{ij}\|_{\rm HS}^2-\|U_{kj}\|_{\rm HS}^2$.
+Nous allons établir
 \[
- \gamma_{ij}=\|E_iF_iE_j\|_{HS}^2,
- \qquad \delta_j=\|E_iF_jE_k\|_{HS}^2
-          \quad(\{i,j,k\}=\{1,2,3\}).
+ \operatorname{dist}(\Delta_j,r+2\mathbb Z)\le 3(a_1+a_2+a_3).
 \]
-La d\'efinition de $\delta_j$ ne d\'epend pas de l'ordre de $i,k$,
-par passage \`a l'adjoint. Notons $G=\sum_{i\ne j}\gamma_{ij}$ et
-$L=\sum_j\delta_j$. Le lemme~\ref{mem:rounding}, appliqu\'e \`a chacun
-des six blocs hors diagonale, donne
+Si $a_j\ge1$, c'est immédiat. Sinon, notons
+$B=U_{ij}$, $C=U_{jj}$, $D=U_{kj}$. L'opérateur
+$S=I-C^*C=B^*B+D^*D$ est strictement positif.
+Dans une base orthonormée $(v_l)$ diagonalisant
+$S^{-1/2}B^*BS^{-1/2}$, notons $p_l$ ses valeurs propres et posons
 \[
- 6f(1-f)\le G+2L.
+ d_l=\|Cv_l\|^2,\quad x_l=p_l(1-d_l),\quad
+ y_l=(1-p_l)(1-d_l).
 \]
-D'autre part, pour $\{i,j,k\}=\{1,2,3\}$, la relation
-$E_iF_jE_k=-E_iF_iE_k-E_iF_kE_k$ donne
-$\delta_j\le2(\gamma_{ik}+\gamma_{ki})$.
-En sommant sur $j$, chacun des six termes $\gamma$ intervient
-exactement une fois : $L\le2G$. Enfin, sur chaque bloc diagonal,
-$A_i=E_iF_iE_i$ a trace $a$ et rang au plus $r$, donc
+Par cyclicité de la trace, $\sum_l(x_l-y_l)=\Delta_j$.
+
+Si $0<p_l<1$, posons
 \[
- G=\sum_i\tr(A_i-A_i^2)\le 3(a-a^2/r).
+ u_l=BS^{-1/2}v_l/\sqrt{p_l},\qquad
+ w_l=DS^{-1/2}v_l/\sqrt{1-p_l}.
 \]
-Il s'ensuit
+Ces deux familles sont orthonormées, chacune dans son secteur.
+Les composantes en $j$ de $U^*u_l$ et $U^*w_l$ sont respectivement
+$\sqrt{p_l}S^{1/2}v_l$ et $\sqrt{1-p_l}S^{1/2}v_l$.
+Elles sont colinéaires. Leur produit scalaire doit être compensé
+par ceux des deux autres secteurs. Omettons l'indice $l$ et écrivons
+$\alpha=\|U_{ii}^*u_l\|$, $\beta=\|U_{kk}^*w_l\|$, $h=\alpha^2+\beta^2$.
+Il vient, par Cauchy--Schwarz,
 \[
- \frac{6(1-a^2)}4\le5G\le15(a-a^2/r),
- \qquad 1-10a+(10/r-1)a^2\le0.
+ \sqrt{xy}\le\alpha\sqrt{1-y-\beta^2}+\beta\sqrt{1-x-\alpha^2}
+ \le\sqrt{h(1+d-h)}.
 \]
-L'expression factoris\'ee du polyn\^ome est
+Aux extrémités $p_l=0,1$, la dernière borne subsiste avec $h_l=0$.
+
+Le point décisif est l'inégalité $\min(x,y)\le d+3h/2$.
+Supposons $d<x\le y$, quitte à échanger les lettres.
+Pour $h_0=2(x-d)/3$, le polynôme
 \[
- (1-(5+\sqrt{26-10/r})a)(1-(5-\sqrt{26-10/r})a).
+ x(1-d-x)-h_0(1+d-h_0)
 \]
-Le second facteur est positif pour $0\le a<1$, puisque
-$\sqrt{26-10/r}\ge4$. Le premier est donc n\'egatif ou nul. On obtient
-$a\ge(5+\sqrt{26-10/r})^{-1}$, soit la minoration annonc\'ee.
+est concave en $x$ sur $[d,(1-d)/2]$. Aux extrémités il vaut
+$d(1-2d)$ et $(1-9d)^2/36$, deux quantités positives ou nulles.
+Puisque $h_0\le(1+d)/2$, la croissance de $z(1+d-z)$ jusqu'à ce
+point interdit $h<h_0$. Le cas $\min(x,y)\le d$ était immédiat.
+
+Arrondissons chaque $x_l-y_l$ au signe le plus proche. La somme de
+ces $r$ signes a la parité de $r$. L'erreur totale est majorée par
+\[
+ \sum_l\bigl(d_l+2\min(x_l,y_l)\bigr)
+ \le 3a_j+3\sum_l h_l\le 3(a_j+a_i+a_k),
+\]
+la dernière étape résultant de l'orthonormalité des deux familles.
+Dans notre tableau, $\Delta_j=0$ et les trois masses diagonales
+valent $rt$. Si $r$ est impair, il vient $1\le9rt$, comme annoncé.
 \end{proof}
 
-Pour $r$ impair, le point $t=0$ est sur une ar\^ete du polytope des
-matrices bistochastiques. La grille des matrices unistochastiques
-g\'en\'eralis\'ees sur ces ar\^etes a \'et\'e \'etudi\'ee dans
-\cite{mem:generalized}. Notre calcul examine le segment qui part de
-ce point vers l'identit\'e. Il montre qu'un voisinage relatif du point
-reste interdit en tout rang impair, et que sa taille d\'ecro\^it au plus
-et au moins comme $1/r$. Il ne d\'etermine pas exactement $t_r$ lorsque
-$r>1$ est impair. Les constantes sont toutefois proches :
-\[
- \frac{1}{5+\sqrt{26}}\le
- \liminf_{\substack{r\to\infty\\r\ \mathrm{impair}}} r t_r
- \le \limsup_{\substack{r\to\infty\\r\ \mathrm{impair}}} r t_r
- \le\frac19.
-\]
-Si les blocs diagonaux $A_i$ d'une r\'ealisation minimisante sont de rang
-un, l'estimation $\tr(A_i^2)=a^2$ donnerait $a\ge1/9$, et la construction
-atteindrait exactement le minimum. La possibilit\'e de diviser cette
-petite masse entre plusieurs directions est ce que la minoration
-actuelle ne sait pas exclure.
-
+Sur l'arête $t=0$, l'intégralité suffit déjà à distinguer les deux
+parités~\cite{mem:generalized}. En allant vers l'identité, la masse
+qu'il faut rendre à chaque bloc diagonal est exactement $1/9$,
+quel que soit le rang impair. C'est la masse d'une seule direction.
 \section{Une r\'ealisation presque groupale par une matrice de Paley}
 
 Nous reprenons la question de la section~\ref{sec:fusion-orthogonality}, proposition~\ref{prop:near},
@@ -11428,9 +14216,8 @@ un obstacle : ce ne sont pas les facteurs entiers de la taille, mais
 les deux secteurs spectraux de la matrice de caract\`eres qui imposent
 les multiplicit\'es n\'ecessaires. L'application de Paley reste locale :
 elle ne construit ni les autres blocs d'un associateur ni les
-relations entre les quadruplets. Il serait particuli\`erement utile
-de disposer d'autres constructions spectrales lorsque $m\ge3$ et
-$m^2+1<q<2m^2$.
+relations entre les quadruplets. Le cas $q=7$ est précisément la
+taille laissée de côté par la compression lorsque $m=2$.
 
 \section{Questions suivantes}
 
@@ -11438,29 +14225,23 @@ $m^2+1<q<2m^2$.
 \item La divergence de $s_n(B_p)$ pour $p$ irrationnel ne dit pas si
 $d(B_p^{\otimes n})$ reste born\'e dans le probl\`eme global. On peut
 commencer par $n=3$ et les poids $p<1/4$ ou $p>3/4$ : d\'eterminer
-si le rang trois suffit, comme il suffit dans l'intervalle du
+si le rang trois suffit, comme il suffit dans l'intervalle de la
 proposition~\ref{mem:third}. La preuve du
 th\'eor\`eme~\ref{mem:biased} montre exactement o\`u intervient la
 dimension deux : le compl\'ement d'une droite y est encore une droite.
 \item Pour $p=a/b$ rationnel non uniforme, le th\'eor\`eme
 \ref{mem:rational} impose $b$ comme borne inf\'erieure asymptotique
-mais ne donne pas la suffisance. Chercher d'abord une r\'ealisation
-s\'equentielle de toutes les longueurs pour $p=1/3$ avec trois ou six
-dimensions. Une construction traciale \`a une seule copie n'est pas
-une r\'eponse : il faut contr\^oler les \`etats conditionnels de la m\'emoire
+mais ne donne pas la suffisance. Pour $p=1/3$, les chapitres suivants
+excluront trois puis six dimensions. Le théorème~\ref{retour:trois-minima}
+réalise dans neuf dimensions la loi du premier retour. Peut-on y
+réaliser toutes les longueurs ? Il faut contrôler les états conditionnels de la mémoire
 le long de toutes les histoires. Une borne quantitative pour les poids
 irrationnels devrait en outre contr\^oler les petites valeurs propres
 apparues lors des augmentations de rang.
-\item D\'eterminer si $t_r=1/(9r)$ pour tout rang impair. Les in\'egalit\'es
-du th\'eor\`eme~\ref{mem:parity} ram\`enent une partie de la
-question au rang des trois blocs diagonaux. Il suffit d'exclure, pour
-$a<1/9$, la r\'epartition des petites masses entre plusieurs directions
-capable de saturer simultan\'ement les six in\'egalit\'es de d\'efaut.
-\item Pour les r\'ealisations presque groupales, poursuivre au-del\`a de
-$m=2$ en cherchant des matrices de caract\`eres ou des sous-matrices de
-Hadamard dont les multiplicit\'es singuli\`eres sont prescrites. Le cas
-$7$ montre l'int\'er\^et d'un spectre \`a deux valeurs plut\^ot que d'une
-simple d\'ecomposition tensorielle de la taille.
+\item Pour les réalisations presque groupales, peut-on border la
+matrice de taille $2m^2-2$ sans supposer l'existence d'une matrice de
+Hadamard réelle d'ordre $m^2$ ? Le problème concerne la seule taille
+$q=2m^2-1$ que la compression ne fournit pas uniformément.
 \end{enumerate}
 
 Les arguments de ce chapitre sont donn\'es pour les mod\`eles exacts
@@ -12108,9 +14889,9 @@ recouvrements du triplet $XXX$ ne font pas obstacle.
 
 Les constructions de cette partie laissent plusieurs probl\`emes
 pr\'ecis. Le premier concerne la condition arithm\'etique du
-chapitre~\ref{chap:memory-next}: pour un cycle de poids $1/3,2/3$, la dimension
-minimale finie est au moins six, mais nous ne savons pas si elle
-est finie. La preuve du th\'eor\`eme~\ref{rec:dominant} montre
+chapitre~\ref{chap:memory-next}. Pour un cycle de poids $1/3,2/3$,
+nos arguments imposent déjà six dimensions. Le chapitre suivant
+exclura cette valeur. La preuve du théorème~\ref{rec:dominant} montre
 que si une r\'ealisation traciale de dimension six existe,
 il doit y avoir, dans toute suite suffisamment longue, une
 compression singuli\`ere sur le secteur de rang quatre. En effet,
@@ -12696,8 +15477,12 @@ sans que l'une des deux soit réduite à une base. Il faut donc un
 nouvel argument pour obtenir des suites de coefficients à alphabet
 fini, ou une autre obstruction remplaçant le lemme~\ref{rt:finite-tails}.
 
-La dimension neuf est désormais le premier candidat arithmétique
-non exclu pour les poids $1/3,2/3$. Le spectre de la proposition
+La dimension neuf est donc le premier candidat pour les poids $1/3,2/3$.
+C'est aussi la dimension exacte d'un premier retour géométrique de
+paramètre $1/3$ en moyenne uniforme, par le théorème~\ref{retour:trois-minima}.
+La coïncidence est tentante. Mais cette loi ne dit rien de l'état
+laissé par le retour, dont dépend la prochaine excursion.
+Le spectre de la proposition
 \ref{rt:nine} distingue deux cas : une compression minoritaire
 de rang un et deux valeurs singulières positives dont les carrés
 se partagent l'unité. La suffisance générale de la rationalité
@@ -15924,16 +18709,107 @@ Choisissons une extension linéaire de $Q$. Pour chaque relation de couverture $
 Si $P$ est discret, une coordonnée ne peut être écrite par deux occurrences ; elle ne peut non plus être consultée après son unique écriture par une autre occurrence. Pour toute couverture $i\prec_Q j$, une relation génératrice de commutation doit exister directement entre $i$ et $j$, puisqu'aucune chaîne intermédiaire dans $Q$ n'est possible. Elle oblige $j$ à écrire une coordonnée consultée par $i$. Chaque élément non minimal doit donc posséder une coordonnée dont il est l'unique écrivain. Réciproquement, attribuons une coordonnée à chaque élément non minimal $j$, écrite par $j$ seul et consultée exactement par les éléments couverts par $j$. Cela réalise $Q$ sans aucune arête d'effacement.
 \end{proof}
 
-Le cas général conduit à un problème de recouvrement. Fixons une extension linéaire $<$ de $Q$. Une coordonnée est spécifiée par un couple $A\subseteq B\subseteq E$ : les occurrences de $A$ écrivent, celles de $B$ accèdent. Elle est admissible lorsque, pour $i<j$,
+\section{Les couvertures incompatibles}
+\label{sec:two-orders-graph}
+
+On pourrait croire qu'il faut choisir la succession des événements
+avant de savoir lesquels partageront une coordonnée. Or la seule
+présence d'un écrivain force le sens de chacune de ses rencontres.
+Soient $P \subseteq Q$ deux ordres sur $E$, de parties strictes $<_P, <_Q$ et de relations de couverture $\prec_P, \prec_Q$. Une coordonn\'ee $(A, B)$ ($A \subseteq B \subseteq E$, o\`u $A$ \'ecrit et $B$ acc\`ede) est admissible si et seulement si, pour toute paire distincte $w \in A$, $v \in B$,
+\begin{equation}
+\label{eq:two-orders-admissible}
+ v <_Q w \qquad \text{ou} \qquad w <_P v.
+\end{equation}
+Cette condition ne d\'epend pas du choix d'une extension lin\'eaire de $Q$ : chacune des deux relations impose l'orientation correspondante dans toute extension lin\'eaire. D\'efinissons l'ensemble des \emph{jetons obligatoires}
 \[
- i\in A,\ j\in B\implies i<_P j,\qquad i\in B,\ j\in A\implies i<_Q j,
+ T = \{(u,v) : u \prec_P v\} \cup \{(v,u) : u \prec_Q v \text{ et non } u <_P v\},
 \]
-où $<_P$ et $<_Q$ désignent les parties strictes des ordres. Les deux familles de couvertures de $P$ et de $Q$ doivent être recouvertes, la première par les arêtes d'effacement et la seconde par les arêtes de commutation. Réciproquement un tel recouvrement suffit, car il ne crée aucune relation extérieure aux ordres prescrits. Minimiser son nombre de couples puis minimiser sur les extensions linéaires donne exactement $d(P,Q)$. On retrouve ainsi une question de dimension à partir de seules données d'incidence.
+o\`u la premi\`ere composante est l'\'ecrivain et la seconde l'accesseur, et le \emph{graphe des conflits} $\Gamma_{(P,Q)}$ de sommets $T$, o\`u deux jetons $(w,r)$ et $(w',r')$ sont adjacents lorsque la coordonn\'ee $(\{w,w'\}, \{w,r,w',r'\})$ viole~\eqref{eq:two-orders-admissible}.
+
+En effet, une couverture ne peut être produite par une chaîne plus
+longue. Pour une couverture de $P$, l'écriture précède l'accès.
+Pour une couverture de $Q$ extérieure à $P$, l'écriture doit
+au contraire suivre la lecture, faute de quoi on créerait une
+relation de $P$. Enfin une couverture de $Q$ appartenant à $P$
+est déjà une couverture de $P$.
+\begin{theorem}[Dimension inverse comme nombre chromatique]
+\label{thm:two-orders-chromatic}
+Pour toute extension lin\'eaire de $Q$, la dimension minimale de r\'ealisation vaut exactement
+\[
+ d(P,Q) = \chi\bigl(\Gamma_{(P,Q)}\bigr)
+\]
+(avec $\chi(\emptyset) = 0$). En particulier, $d(P,Q)$ est ind\'ependant de l'extension lin\'eaire choisie.
+\end{theorem}
+
+\begin{proof}
+Dans une r\'ealisation admissible, attribuons chaque jeton obligatoire \`a une coordonn\'ee qui le r\'ealise. Comme l'admissibilit\'e~\eqref{eq:two-orders-admissible} passe aux sous-ensembles, deux jetons affect\'es \`a la m\^eme coordonn\'ee ne sont pas adjacents dans $\Gamma_{(P,Q)}$ : on obtient une coloration propre, d'o\`u $\chi(\Gamma_{(P,Q)}) \le d(P,Q)$. R\'eciproquement, \`a chaque classe de couleur d'une coloration propre de $\Gamma_{(P,Q)}$, associons la coordonn\'ee dont les \'ecrivains sont les premi\`eres composantes et les accesseurs toutes les composantes des jetons de la classe. La condition~\eqref{eq:two-orders-admissible} ne portant que sur des paires, chaque paire requise appara\^it dans un jeton ou la r\'eunion de deux jetons compatibles de la classe ; la coordonn\'ee est donc admissible. Les couvertures de $P$ et $Q$ sont toutes r\'ealis\'ees sans cr\'eer d'ar\^ete interdite, d'o\`u $d(P,Q) \le \chi(\Gamma_{(P,Q)})$.
+\end{proof}
+
+Les écrivains d'une même coordonnée forment une chaîne de $P$.
+Inversement, les couples de même écrivain peuvent tous être réunis.
+En notant $W$ l'ensemble des premières composantes de $T$, il vient
+\[
+ \operatorname{largeur}(P|_W)\le d(P,Q)\le |W|.
+\]
+
+\begin{example}[Ce que coûte une couche intermédiaire]
+Soit $P=Q=A\oplus B\oplus C$ la somme ordinale de trois antichaînes
+non vides de tailles $a,b,c$. Alors $d(P,P)=a+b-1$.
+
+Fixons $x\in A$. À chaque $y\in B$ donnons une coordonnée écrite
+par $x$ puis par $y$, et lue par tout $C$. Chacun des $a-1$ autres
+éléments de $A$ écrit une coordonnée lue par tout $B$. Cela suffit.
+Inversement les $b$ écrivains de $B$ exigent des coordonnées distinctes.
+Si chaque élément de $A$ écrit sur une coordonnée sans écrivain de $B$,
+il en faut au moins $a+b$. Sinon, choisissons $x$ qui ne le fait pas.
+Sur chacune de ses coordonnées un élément de $B$ écrit, ce qui en
+interdit la lecture à tout autre élément de $B$. Les $b$ couvertures
+issues de $x$ exigent donc $b$ coordonnées, et les autres éléments
+de $A$ en exigent encore $a-1$.
+\end{example}
 
 \section{Ce que l'histoire permet de conserver}
 
-La caractérisation concerne un journal qui contient les valeurs antérieures nécessaires aux restaurations. Elle ne fournit ni une borne optimale sur la taille de ce journal, ni une réalisation physique de l'effacement. La mémoire du journal peut croître avec le nombre d'occurrences, même pour une seule coordonnée. Une question suivante est de déterminer combien de données doivent être conservées pour réaliser toutes les restaurations d'un treillis donné, et de comparer cette quantité à la mémoire requise pour restituer l'histoire entière.
+Fixons les empreintes et un alphabet $S$ de cardinal $q\ge2$.
+Écrivons $m_x$ pour le nombre d'écritures de la coordonnée $x$.
+On conserve l'état final et les observations déjà émises. Un même
+journal doit permettre de restituer l'état final relatif à tout
+idéal $K$ de $P$, choisi après l'exécution.
 
+\begin{proposition}[La longueur du journal]
+Au pire, pour un code de longueur fixe, le nombre minimal de symboles
+de $S$ à conserver vaut
+\[
+ \sum_x m_x\quad\text{si les fonctions locales sont inconnues},\qquad
+ |\{x:m_x>0\}|\quad\text{si l'on peut les rejouer}.
+\]
+\end{proposition}
+\begin{proof}
+Pour chaque coordonnée, l'idéal conserve un préfixe de la chaîne
+de ses écrivains. Les valeurs antérieures aux écritures suffisent
+donc, la dernière valeur étant fournie par l'état final.
+Réciproquement chaque préfixe non vide est découpé par l'idéal
+principal de son dernier écrivain, et le vide par l'idéal vide.
+L'ensemble des réponses révèle ainsi toutes les versions antérieures.
+À état final fixé, elles peuvent varier indépendamment si les écritures
+et les observations sont constantes, les premières étant choisies
+séparément à chaque occurrence et les secondes identiques pour toutes
+les histoires. Le journal doit distinguer $q^{\sum_xm_x}$ possibilités.
+
+Si les fonctions sont connues, conservons les seules valeurs initiales
+des coordonnées écrites. Les autres sont demeurées intactes et
+l'on peut rejouer $K$. Pour voir que ce coût est nécessaire, fixons
+des fonctions qui écrasent chaque valeur écrite par une constante,
+sans rien en révéler. La requête $K=\varnothing$ exige de retrouver
+toutes ces valeurs initiales.
+\end{proof}
+
+Dans l'exemple à trois couches, gagner une coordonnée peut ainsi
+coûter de la mémoire. Pour atteindre $a+b-1$, un élément de $A$
+doit écrire sur au moins $b$ coordonnées distinctes. Les autres écrivains
+contribuent au moins $a-1+b$ incidences. Sans rejeu, il faut donc
+$a+2b-1$ symboles, et la construction atteint cette borne.
+Avec $a+b$ coordonnées, une par écrivain, $a+b$ symboles suffisent.
 Deux événements peuvent ne point commuter sans que le second exige la conservation du premier. Connaître ce qu'est devenu un objet n'est pas encore connaître ce dont il aurait pu se passer pour le devenir. L'ordre d'une histoire et l'ordre de son oubli expriment deux nécessités distinctes. Nous n'avons établi ici cette distinction que dans un modèle fini, avec des observations prescrites et un journal de restauration ; sa relation aux contraintes d'énergie du chapitre précédent reste une autre question.
 
 \clearpage\phantomsection\addcontentsline{toc}{part}{Annexes}
@@ -16715,7 +19591,7 @@ Kimmo I. Rosenthal,
 Mathematical Structures in Computer Science \textbf{2}(1) (1992), p.~93--108.
 \href{https://doi.org/10.1017/S0960129500001146}{doi:10.1017/S0960129500001146}.
 
-\bibitem{davydov} A. A. Davydov, \emph{Pentagon equation and matrix bialgebras}, 2000, notamment proposition 7.1, \url{https://arxiv.org/abs/math/0001095}.
+\bibitem{davydov} A. A. Davydov, \emph{Pentagon equation and matrix bialgebras}, 2000, notamment théorème 5.7 et proposition 7.1, \url{https://arxiv.org/abs/math/0001095}.
 
 \bibitem{foissy} L. Foissy, \emph{On Extended Associative Semigroups}, SIGMA 21 (2025), 092, \url{https://doi.org/10.3842/SIGMA.2025.092}.
 
@@ -16816,6 +19692,10 @@ J. Scharlau et M. P. Müller, \emph{Quantum Horn's lemma, finite heat baths, and
 Quantum \textbf{2} (2018), 54, notamment section IV.
 \href{https://doi.org/10.22331/q-2018-02-22-54}{doi:10.22331/q-2018-02-22-54}.
 
+\bibitem{retour-sous-espace}
+J. Bourgain, F. A. Grünbaum, L. Velázquez et J. Wilkening,
+\emph{Quantum recurrence of a subspace and operator-valued Schur functions},
+\url{https://arxiv.org/abs/1302.7286}.
 \end{thebibliography}
 
 
